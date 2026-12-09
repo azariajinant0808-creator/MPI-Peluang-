@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif Peluang - Matematika SMA Kelas XI</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070d1f',
+              900: '#0f172a',
+              800: '#1e3a8a',
+              700: '#1d4ed8',
+            },
+            sky: {
+              400: '#38bdf8',
+              100: '#e0f2fe',
+              50: '#f0f9ff',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- MathJax Configuration & CDN -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      },
+      startup: {
+        typeset: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    /* Kustomisasi Scrollbar & Animasi Transisi Halus */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f9ff;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-page {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes diceRoll {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.08); }
+      50% { transform: rotate(22deg) scale(0.95); }
+      75% { transform: rotate(-12deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .dice-rolling {
+      animation: diceRoll 0.45s ease-in-out;
+    }
+
+    @keyframes coinFlip {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(540deg) scale(1.12); }
+      100% { transform: rotateY(1080deg) scale(1); }
+    }
+    .coin-flipping {
+      animation: coinFlip 0.55s ease-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0f2fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1e3a8a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-400 selection:text-navy-900">
+
+  <!-- =====================================================================
+       TOAST / NOTIFIKASI NON-BLOCKING (PENGGANTI ALERT)
+  ====================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       1. HALAMAN PEMBUKA (LANDING SCREEN)
+  ====================================================================== -->
+  <section id="landing-screen" class="min-h-screen bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white flex flex-col justify-between relative overflow-hidden">
+    <!-- Dekorasi Latar Belakang -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-sky-400/15 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 -right-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 left-1/3 w-72 h-72 bg-sky-300/10 rounded-full blur-2xl"></div>
+    </div>
+
+    <!-- Header Identitas Atas -->
+    <header class="relative z-10 max-w-7xl mx-auto w-full px-6 pt-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-sky-400/20 border border-sky-400/40 flex items-center justify-center text-sky-400 font-display font-extrabold text-xl shadow-lg">
+          P(A)
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-widest text-sky-400 font-semibold block">Matematika SMA • Kelas XI</span>
+          <span class="text-sm text-slate-200 font-medium">Kurikulum Merdeka & Kurikulum 2013</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 rounded-full text-xs sm:text-sm text-sky-100">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Aplikasi Pembelajaran Digital Interaktif</span>
+      </div>
+    </header>
+
+    <!-- Konten Utama Landing -->
+    <main class="relative z-10 max-w-7xl mx-auto w-full px-6 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Kolom Kiri: Teks & Tombol Mulai -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Modul Digital Interaktif & Simulasi Virtual</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          MEDIA PEMBELAJARAN INTERAKTIF <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-400 to-blue-300">PELUANG</span>
+        </h1>
+
+        <p class="text-lg sm:text-2xl font-display font-semibold text-sky-200">
+          “Kenali Kemungkinan, Pahami Kesempatan!”
+        </p>
+
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Pelajari konsep teori peluang secara mendalam melalui 12 materi terstruktur, visualisasi diagram Venn &amp; diagram pohon, 4 laboratorium simulasi virtual (dadu, koin, bola, dan diagram Venn), serta evaluasi otomatis.
+        </p>
+
+        <!-- Kartu Identitas Mata Pelajaran -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0 pt-2">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 text-left">
+            <p class="text-[11px] uppercase tracking-wider text-sky-300">Mata Pelajaran</p>
+            <p class="font-bold text-sm sm:text-base text-white mt-0.5">Matematika Wajib</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 text-left">
+            <p class="text-[11px] uppercase tracking-wider text-sky-300">Jenjang / Kelas</p>
+            <p class="font-bold text-sm sm:text-base text-white mt-0.5">SMA / Kelas XI</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 text-left">
+            <p class="text-[11px] uppercase tracking-wider text-sky-300">Topik Utama</p>
+            <p class="font-bold text-sm sm:text-base text-white mt-0.5">Peluang Kejadian</p>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Utama -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <button onclick="startLearning()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-navy-950 font-display font-extrabold text-base sm:text-lg shadow-xl shadow-sky-500/25 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer">
+            <span>Mulai Pembelajaran</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+          <button onclick="startLearning('simulasi')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
+            <span>Langsung ke Simulasi Virtual</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Ilustrasi SVG Interaktif (Dadu, Koin, Diagram Venn) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-md bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl animate-float">
+          <svg viewBox="0 0 360 300" class="w-full h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid Latar Halus -->
+            <defs>
+              <linearGradient id="diceGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#e0f2fe"/>
+              </linearGradient>
+              <linearGradient id="coinGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Kartu Diagram Venn di Tengah -->
+            <rect x="35" y="25" width="290" height="175" rx="20" fill="#0f172a" fill-opacity="0.7" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2"/>
+            <text x="52" y="50" fill="#7dd3fc" font-size="12" font-weight="bold" font-family="Inter, sans-serif">Ruang Sampel (S)</text>
+            <!-- Lingkaran A -->
+            <circle cx="150" cy="115" r="52" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="115" y="118" fill="#ffffff" font-size="15" font-weight="bold" font-family="Plus Jakarta Sans, sans-serif">A</text>
+            <!-- Lingkaran B -->
+            <circle cx="210" cy="115" r="52" fill="#60a5fa" fill-opacity="0.35" stroke="#93c5fd" stroke-width="2.5"/>
+            <text x="235" y="118" fill="#ffffff" font-size="15" font-weight="bold" font-family="Plus Jakarta Sans, sans-serif">B</text>
+            <!-- Label Irisan -->
+            <text x="180" y="119" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold" font-family="Inter, sans-serif">A ∩ B</text>
+
+            <!-- Dadu 3D Ilustrasi di Kiri Bawah -->
+            <g transform="translate(45, 175) rotate(-8)">
+              <rect x="0" y="0" width="84" height="84" rx="18" fill="url(#diceGrad)" stroke="#38bdf8" stroke-width="3"/>
+              <circle cx="24" cy="24" r="7" fill="#1e3a8a"/>
+              <circle cx="60" cy="24" r="7" fill="#1e3a8a"/>
+              <circle cx="42" cy="42" r="7" fill="#0284c7"/>
+              <circle cx="24" cy="60" r="7" fill="#1e3a8a"/>
+              <circle cx="60" cy="60" r="7" fill="#1e3a8a"/>
+            </g>
+
+            <!-- Koin Emas di Kanan Bawah -->
+            <g transform="translate(230, 170)">
+              <circle cx="44" cy="44" r="42" fill="url(#coinGrad)" stroke="#fef08a" stroke-width="3"/>
+              <circle cx="44" cy="44" r="32" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="44" y="51" text-anchor="middle" fill="#78350f" font-size="22" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">P=½</text>
+            </g>
+
+            <!-- Rumus Mini -->
+            <rect x="135" y="218" width="90" height="34" rx="10" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="180" y="239" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold" font-family="Inter, sans-serif">P(A) = n(A)/n(S)</text>
+          </svg>
+          <div class="mt-3 text-center">
+            <p class="text-xs text-sky-200 font-medium">Eksplorasi eksperimen acak, ruang sampel, dan peluang kejadian secara visual &amp; interaktif.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Landing -->
+    <footer class="relative z-10 max-w-7xl mx-auto w-full px-6 py-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+      <span>© 2026 Media Pembelajaran Interaktif Matematika SMA Kelas XI</span>
+      <span>Materi: Teori Peluang &amp; Probabilitas</span>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       2. APLIKASI UTAMA (DASHBOARD PEMBELAJARAN)
+  ====================================================================== -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Overlay Mobile Sidebar -->
+    <div id="sidebar-overlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-navy-950/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- SIDEBAR NAVIGASI (9 MENU UTAMA) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-navy-900 text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl shrink-0">
+      <div>
+        <!-- Brand Header Sidebar -->
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+          <button onclick="backToLanding()" class="flex items-center gap-3 text-left group cursor-pointer" title="Kembali ke Halaman Pembuka">
+            <div class="w-10 h-10 rounded-xl bg-sky-400 text-navy-950 font-display font-extrabold text-lg flex items-center justify-center shadow-md group-hover:scale-105 transition">
+              P(A)
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-sm leading-tight text-white">MPI PELUANG</h2>
+              <span class="text-[11px] text-sky-300 block">Matematika SMA XI</span>
+            </div>
+          </button>
+          <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Daftar 9 Menu Utama -->
+        <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-195px)]" id="nav-menu-list">
+          <!-- Diisi via JS agar sinkron dengan status kunjungan -->
+        </nav>
+      </div>
+
+      <!-- Panel Progres Belajar di Bawah Sidebar -->
+      <div class="p-4 m-3 rounded-2xl bg-navy-800/80 border border-sky-400/20">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-sky-200 font-semibold">Progres Belajar</span>
+          <span id="sidebar-progress-text" class="text-sky-400 font-bold">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-blue-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <button onclick="resetAllProgress()" class="mt-3 w-full py-1.5 px-3 rounded-lg bg-white/10 hover:bg-rose-500/20 hover:text-rose-200 text-[11px] text-slate-300 transition flex items-center justify-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Reset Semua Progres</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN UTAMA -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Sticky Header + Progress Bar Global -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-navy-900 text-white hover:bg-navy-800 transition cursor-pointer" aria-label="Buka Menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="truncate">
+              <div class="flex items-center gap-2">
+                <span id="header-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-navy-800">Menu 1 / 9</span>
+                <span class="text-xs text-slate-400 hidden sm:inline">Matematika SMA Kelas XI</span>
+              </div>
+              <h1 id="header-title" class="font-display font-bold text-base sm:text-xl text-navy-900 truncate mt-0.5">Petunjuk Penggunaan</h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="backToLanding()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 text-xs font-semibold text-navy-800 transition flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span class="hidden sm:inline">Beranda</span>
+            </button>
+          </div>
+        </div>
+        <!-- Global Progress Bar -->
+        <div class="w-full h-1.5 bg-sky-100">
+          <div id="top-progress-bar" class="h-full bg-gradient-to-r from-navy-800 via-blue-600 to-sky-400 transition-all duration-500" style="width: 11%"></div>
+        </div>
+      </header>
+
+      <!-- Kontainer Halaman Dinamis -->
+      <main id="page-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+        <!-- Konten dirender dinamis oleh JavaScript -->
+      </main>
+
+      <!-- Navigasi Bawah: Tombol Kembali & Selanjutnya -->
+      <footer class="bg-white border-t border-sky-100 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+          <button id="btn-prev-page" onclick="navigatePrev()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:border-navy-800 hover:bg-sky-50 text-navy-900 font-semibold text-sm transition flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-1.5" id="bottom-dots">
+            <!-- Titik indikator 9 halaman -->
+          </div>
+
+          <button id="btn-next-page" onclick="navigateNext()" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-sm shadow-md shadow-navy-800/20 transition flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            <span>Selanjutnya</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LOGIKA JAVASCRIPT LENGKAP
+  ====================================================================== -->
+  <script>
+    /* =========================================================================
+       1. DATA MASTER: MENU, 12 SUB-MATERI, 10 SOAL PG, 7 SOAL ESSAY
+    ========================================================================= */
+    const MENU_ITEMS = [
+      { id: 'petunjuk', num: 1, title: 'Petunjuk Penggunaan', short: 'Petunjuk', icon: 'compass' },
+      { id: 'tujuan', num: 2, title: 'Tujuan Pembelajaran', short: 'Tujuan', icon: 'target' },
+      { id: 'materi', num: 3, title: 'Materi Pembelajaran', short: 'Materi (12 Bab)', icon: 'book' },
+      { id: 'rumus', num: 4, title: 'Rangkuman Rumus', short: 'Rangkuman Rumus', icon: 'formula' },
+      { id: 'contoh', num: 5, title: 'Contoh Soal & Pembahasan', short: 'Contoh Soal', icon: 'file-text' },
+      { id: 'simulasi', num: 6, title: 'Simulasi Peluang', short: 'Simulasi Interaktif', icon: 'cpu' },
+      { id: 'latihan', num: 7, title: 'Latihan Soal', short: 'Latihan PG & Essay', icon: 'edit' },
+      { id: 'evaluasi', num: 8, title: 'Evaluasi Hasil Belajar', short: 'Evaluasi Nilai', icon: 'award' },
+      { id: 'refleksi', num: 9, title: 'Refleksi Pembelajaran', short: 'Refleksi', icon: 'heart' }
+    ];
+
+    // 12 Sub-Materi Lengkap & Sistematis
+    const MATERI_DATA = [
+      {
+        id: 1,
+        judul: 'Pengertian Peluang',
+        kategori: 'Konsep Dasar',
+        konsep: `Peluang (probabilitas) adalah ukuran numerik yang menyatakan seberapa besar kemungkinan suatu kejadian akan terjadi dalam sebuah percobaan acak (eksperimen). Nilai peluang selalu berada pada rentang antara $0$ hingga $1$ (inklusif). Jika peluang bernilai $0$, kejadian tersebut mustahil terjadi (kemustahilan). Sebaliknya, jika bernilai $1$, kejadian tersebut pasti terjadi (kepastian).`,
+        rumus: `$$0 \\le P(A) \\le 1$$`,
+        simbol: [
+          { sym: '$P(A)$', desc: 'Peluang terjadinya kejadian $A$' },
+          { sym: '$0$', desc: 'Kejadian mustahil terjadi (contoh: muncul mata dadu 7 pada dadu bersisi enam)' },
+          { sym: '$1$', desc: 'Kejadian pasti terjadi (contoh: matahari terbit dari timur)' }
+        ],
+        contoh: 'Pada pelemparan sebuah dadu bermata enam yang setimbang, tentukan manakah yang termasuk kejadian mustahil ($P=0$), kejadian pasti ($P=1$), dan kejadian berpeluang di antara $0$ dan $1$: (a) Muncul mata dadu 8, (b) Muncul mata dadu bilangan asli $\\le 6$, (c) Muncul mata dadu genap.',
+        langkah: [
+          'Identifikasi seluruh hasil yang mungkin dari pelemparan satu dadu setimbang, yaitu angka $1, 2, 3, 4, 5,$ dan $6$.',
+          '(a) Muncul mata dadu $8$ tidak mungkin terjadi karena sisi dadu hanya bernomor $1$ sampai $6$. Maka peluangnya adalah $P = 0$ (mustahil).',
+          '(b) Muncul mata dadu bilangan asli $\\le 6$ mencakup semua sisi dadu ($1,2,3,4,5,6$), sehingga pasti terjadi. Maka peluangnya adalah $P = 1$ (kepastian).',
+          '(c) Muncul mata dadu genap ($2, 4, 6$) merupakan sebagian dari hasil yang mungkin, sehingga peluangnya berada di antara $0$ dan $1$ ($0 < P < 1$, tepatnya $\\frac{3}{6} = 0{,}5$).'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 130" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <line x1="50" y1="65" x2="370" y2="65" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="50" cy="65" r="9" fill="#ef4444"/>
+            <circle cx="210" cy="65" r="9" fill="#38bdf8" stroke="#1e3a8a" stroke-width="2"/>
+            <circle cx="370" cy="65" r="9" fill="#10b981"/>
+            <text x="50" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">P = 0</text>
+            <text x="50" y="95" text-anchor="middle" font-size="11" fill="#475569">Mustahil</text>
+            <text x="210" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">P = 0,5 (50%)</text>
+            <text x="210" y="95" text-anchor="middle" font-size="11" fill="#475569">Sama Mungkin</text>
+            <text x="370" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="#059669">P = 1</text>
+            <text x="370" y="95" text-anchor="middle" font-size="11" fill="#475569">Pasti Terjadi</text>
+          </svg>`
+      },
+      {
+        id: 2,
+        judul: 'Ruang Sampel, Titik Sampel, dan Kejadian',
+        kategori: 'Konsep Dasar',
+        konsep: `<strong>Ruang sampel ($S$)</strong> adalah himpunan dari semua hasil yang mungkin muncul dari suatu percobaan acak. Setiap anggota di dalam ruang sampel disebut <strong>titik sampel</strong>, dan banyaknya titik sampel dilambangkan dengan $n(S)$. Sementara itu, <strong>kejadian ($A$)</strong> adalah himpunan bagian dari ruang sampel ($A \\subseteq S$) yang memiliki karakteristik tertentu sesuai yang diamati.`,
+        rumus: `$$S = \\{x_1, x_2, \\dots, x_n\\}, \\quad A \\subseteq S$$`,
+        simbol: [
+          { sym: '$S$', desc: 'Himpunan ruang sampel' },
+          { sym: '$n(S)$', desc: 'Banyaknya anggota (titik sampel) dalam ruang sampel $S$' },
+          { sym: '$A$', desc: 'Himpunan kejadian yang diamati ($A \\subseteq S$)' },
+          { sym: '$n(A)$', desc: 'Banyaknya titik sampel yang memenuhi kejadian $A$' }
+        ],
+        contoh: 'Dua buah koin logam dilempar secara bersamaan satu kali. Tentukan ruang sampel $S$, banyak titik sampel $n(S)$, dan himpunan kejadian $A$ munculnya minimal satu sisi Angka ($A$).',
+        langkah: [
+          'Setiap koin memiliki 2 sisi: Angka ($A$) dan Gambar ($G$).',
+          'Gunakan diagram pohon atau tabel pasangan untuk mendaftar semua hasil pelemparan 2 koin: $S = \\{(A,A), (A,G), (G,A), (G,G)\\}$.',
+          'Hitung banyaknya titik sampel dalam ruang sampel: $n(S) = 4$.',
+          'Tentukan kejadian $A$ (muncul minimal satu Angka), yaitu hasil yang memuat 1 atau 2 Angka: $A = \\{(A,A), (A,G), (G,A)\\}$, sehingga $n(A) = 3$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 155" class="w-full max-w-md mx-auto">
+            <rect x="8" y="8" width="404" height="139" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="24" y="32" font-size="12" font-weight="bold" fill="#1e3a8a">Diagram Pohon Pelemparan 2 Koin:</text>
+            <!-- Root -->
+            <circle cx="48" cy="82" r="14" fill="#1e3a8a"/>
+            <text x="48" y="86" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">Start</text>
+            <!-- Cabang Koin 1 -->
+            <line x1="62" y1="76" x2="135" y2="48" stroke="#38bdf8" stroke-width="2.5"/>
+            <line x1="62" y1="88" x2="135" y2="116" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="148" cy="46" r="15" fill="#0284c7"/><text x="148" y="50" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">A</text>
+            <circle cx="148" cy="118" r="15" fill="#0284c7"/><text x="148" y="122" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">G</text>
+            <!-- Cabang Koin 2 -->
+            <line x1="163" y1="42" x2="235" y2="30" stroke="#64748b" stroke-width="2"/>
+            <line x1="163" y1="50" x2="235" y2="64" stroke="#64748b" stroke-width="2"/>
+            <line x1="163" y1="114" x2="235" y2="100" stroke="#64748b" stroke-width="2"/>
+            <line x1="163" y1="122" x2="235" y2="134" stroke="#64748b" stroke-width="2"/>
+            <!-- Hasil Akhir -->
+            <rect x="245" y="18" width="135" height="22" rx="6" fill="#e0f2fe"/><text x="312" y="33" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">A → (A, A) ✓</text>
+            <rect x="245" y="52" width="135" height="22" rx="6" fill="#e0f2fe"/><text x="312" y="67" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">G → (A, G) ✓</text>
+            <rect x="245" y="88" width="135" height="22" rx="6" fill="#e0f2fe"/><text x="312" y="103" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">A → (G, A) ✓</text>
+            <rect x="245" y="122" width="135" height="22" rx="6" fill="#f1f5f9"/><text x="312" y="137" text-anchor="middle" font-size="11" fill="#64748b">G → (G, G)</text>
+          </svg>`
+      },
+      {
+        id: 3,
+        judul: 'Peluang Suatu Kejadian',
+        kategori: 'Konsep Dasar',
+        konsep: `Jika setiap titik sampel dalam ruang sampel $S$ memiliki kesempatan yang sama untuk muncul (simetris/setimbang), maka peluang teoretis suatu kejadian $A$ didefinisikan sebagai perbandingan antara banyaknya titik sampel kejadian $A$ dengan banyaknya seluruh titik sampel dalam ruang sampel $S$.`,
+        rumus: `$$P(A) = \\frac{n(A)}{n(S)}$$`,
+        simbol: [
+          { sym: '$P(A)$', desc: 'Peluang terjadinya kejadian $A$' },
+          { sym: '$n(A)$', desc: 'Banyaknya anggota kejadian $A$' },
+          { sym: '$n(S)$', desc: 'Banyaknya seluruh anggota ruang sampel $S$' }
+        ],
+        contoh: 'Di dalam sebuah kotak terdapat $5$ bola merah, $3$ bola biru, dan $2$ bola kuning. Jika diambil sebuah bola secara acak, tentukan peluang terambilnya bola berwarna biru!',
+        langkah: [
+          'Hitung total seluruh bola di dalam kotak sebagai banyak titik sampel ruang sampel: $n(S) = 5 + 3 + 2 = 10$.',
+          'Misalkan $B$ adalah kejadian terambilnya bola biru. Banyaknya bola biru adalah $n(B) = 3$.',
+          'Substitusikan ke rumus peluang teoretis: $P(B) = \\frac{n(B)}{n(S)} = \\frac{3}{10} = 0{,}3$.',
+          'Jadi, peluang terambilnya bola berwarna biru adalah $\\frac{3}{10}$ atau $0{,}3$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 130" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="30" y="25" width="210" height="80" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <!-- 5 Merah -->
+            <circle cx="55" cy="48" r="11" fill="#ef4444"/><circle cx="85" cy="48" r="11" fill="#ef4444"/>
+            <circle cx="115" cy="48" r="11" fill="#ef4444"/><circle cx="145" cy="48" r="11" fill="#ef4444"/>
+            <circle cx="175" cy="48" r="11" fill="#ef4444"/>
+            <!-- 3 Biru -->
+            <circle cx="65" cy="82" r="11" fill="#2563eb" stroke="#fde047" stroke-width="2"/>
+            <circle cx="98" cy="82" r="11" fill="#2563eb" stroke="#fde047" stroke-width="2"/>
+            <circle cx="131" cy="82" r="11" fill="#2563eb" stroke="#fde047" stroke-width="2"/>
+            <!-- 2 Kuning -->
+            <circle cx="168" cy="82" r="11" fill="#eab308"/><circle cx="198" cy="82" r="11" fill="#eab308"/>
+            <text x="325" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">n(Biru) = 3</text>
+            <text x="325" y="74" text-anchor="middle" font-size="12" fill="#475569">Total n(S) = 10</text>
+            <text x="325" y="96" text-anchor="middle" font-size="14" font-weight="bold" fill="#0284c7">P(Biru) = 3/10</text>
+          </svg>`
+      },
+      {
+        id: 4,
+        judul: 'Frekuensi Harapan',
+        kategori: 'Konsep Dasar',
+        konsep: `<strong>Frekuensi harapan ($F_h$)</strong> adalah banyaknya kemunculan suatu kejadian yang diharapkan terjadi apabila suatu percobaan dilakukan berulang kali sebanyak $N$ kali. Frekuensi harapan diperoleh dengan mengalikan peluang teoretis kejadian tersebut dengan banyaknya percobaan.`,
+        rumus: `$$F_h(A) = P(A) \\times N$$`,
+        simbol: [
+          { sym: '$F_h(A)$', desc: 'Frekuensi harapan kejadian $A$' },
+          { sym: '$P(A)$', desc: 'Peluang terjadinya kejadian $A$' },
+          { sym: '$N$', desc: 'Banyaknya percobaan yang dilakukan' }
+        ],
+        contoh: 'Sebuah dadu bermata enam dilempar undi sebanyak $180$ kali. Tentukan frekuensi harapan munculnya mata dadu bilangan prima!',
+        langkah: [
+          'Tentukan ruang sampel pelemparan satu dadu: $S = \\{1, 2, 3, 4, 5, 6\\}$, sehingga $n(S) = 6$.',
+          'Tentukan kejadian $A$ (muncul mata dadu prima): $A = \\{2, 3, 5\\}$, sehingga $n(A) = 3$.',
+          'Hitung peluang kejadian $A$: $P(A) = \\frac{n(A)}{n(S)} = \\frac{3}{6} = \\frac{1}{2}$.',
+          'Kalikan peluang dengan banyak percobaan $N = 180$: $F_h(A) = \\frac{1}{2} \\times 180 = 90$ kali.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 120" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="100" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="28" y="32" width="105" height="56" rx="12" fill="#1e3a8a"/>
+            <text x="80" y="56" text-anchor="middle" font-size="11" fill="#7dd3fc">Peluang P(A)</text>
+            <text x="80" y="75" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">1/2</text>
+            <text x="152" y="66" text-anchor="middle" font-size="20" font-weight="bold" fill="#1e3a8a">×</text>
+            <rect x="172" y="32" width="105" height="56" rx="12" fill="#0284c7"/>
+            <text x="224" y="56" text-anchor="middle" font-size="11" fill="#e0f2fe">Percobaan (N)</text>
+            <text x="224" y="75" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">180 kali</text>
+            <text x="295" y="66" text-anchor="middle" font-size="20" font-weight="bold" fill="#1e3a8a">=</text>
+            <rect x="314" y="32" width="80" height="56" rx="12" fill="#10b981"/>
+            <text x="354" y="56" text-anchor="middle" font-size="11" fill="#ecfdf5">Harapan</text>
+            <text x="354" y="75" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">90 kali</text>
+          </svg>`
+      },
+      {
+        id: 5,
+        judul: 'Peluang Komplemen',
+        kategori: 'Konsep Dasar',
+        konsep: `<strong>Komplemen dari kejadian $A$</strong> (ditulis $A^c$ atau $A'$) adalah kejadian tidak terjadinya $A$, yaitu himpunan semua titik sampel di dalam ruang sampel $S$ yang bukan merupakan anggota $A$. Karena kejadian $A$ dan $A^c$ saling melengkapi seluruh ruang sampel, jumlah peluang keduanya selalu sama dengan $1$.`,
+        rumus: `$$P(A^c) = 1 - P(A) \\quad \\text{atau} \\quad P(A) + P(A^c) = 1$$`,
+        simbol: [
+          { sym: '$A^c$', desc: 'Kejadian komplemen dari $A$ (bukan kejadian $A$)' },
+          { sym: '$P(A^c)$', desc: 'Peluang tidak terjadinya kejadian $A$' },
+          { sym: '$P(A)$', desc: 'Peluang terjadinya kejadian $A$' }
+        ],
+        contoh: 'Peluang bahwa besok akan turun hujan di kota Bandung adalah $0{,}35$. Berapakah peluang bahwa besok <strong>tidak</strong> turun hujan?',
+        langkah: [
+          'Misalkan $H$ adalah kejadian besok turun hujan, diketahui $P(H) = 0{,}35$.',
+          'Kejadian besok tidak turun hujan adalah komplemen dari $H$, yaitu $H^c$.',
+          'Gunakan rumus peluang komplemen: $P(H^c) = 1 - P(H) = 1 - 0{,}35 = 0{,}65$.',
+          'Jadi, peluang besok tidak turun hujan adalah $0{,}65$ (atau $65\\%$).'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 135" class="w-full max-w-md mx-auto">
+            <rect x="15" y="12" width="390" height="110" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="32" y="34" font-size="12" font-weight="bold" fill="#1e3a8a">Ruang Sampel S (Total Peluang = 1)</text>
+            <circle cx="145" cy="72" r="36" fill="#1e3a8a"/>
+            <text x="145" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">A</text>
+            <text x="145" y="86" text-anchor="middle" font-size="11" fill="#7dd3fc">P(A)=0,35</text>
+            <text x="295" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Area Luar = Aᶜ</text>
+            <text x="295" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">P(Aᶜ) = 1 - 0,35 = 0,65</text>
+          </svg>`
+      },
+      {
+        id: 6,
+        judul: 'Kejadian Saling Bebas',
+        kategori: 'Hubungan Dua Kejadian',
+        konsep: `Dua kejadian $A$ dan $B$ disebut <strong>saling bebas</strong> (independen) apabila terjadinya atau tidak terjadinya kejadian $A$ tidak memengaruhi peluang terjadinya kejadian $B$, dan begitu pula sebaliknya. Contoh klasiknya adalah pelemparan dua benda berbeda (misal koin dan dadu) atau pengambilan bola <em>dengan pengembalian</em>.`,
+        rumus: `$$P(A \\cap B) = P(A) \\times P(B)$$`,
+        simbol: [
+          { sym: '$P(A \\cap B)$', desc: 'Peluang terjadinya kejadian $A$ dan kejadian $B$ secara bersamaan/berurutan' },
+          { sym: '$P(A)$', desc: 'Peluang kejadian $A$' },
+          { sym: '$P(B)$', desc: 'Peluang kejadian $B$ (tidak dipengaruhi $A$)' }
+        ],
+        contoh: 'Sebuah koin logam dan sebuah dadu bermata enam dilempar bersamaan. Tentukan peluang munculnya sisi Gambar ($G$) pada koin <strong>dan</strong> mata dadu lebih dari $4$!',
+        langkah: [
+          'Misalkan $A$ = muncul sisi Gambar pada koin. Karena $S_{\\text{koin}} = \\{A, G\\}$, maka $P(A) = \\frac{1}{2}$.',
+          'Misalkan $B$ = muncul mata dadu $> 4$, yaitu $\\{5, 6\\}$ dari $6$ sisi dadu, maka $P(B) = \\frac{2}{6} = \\frac{1}{3}$.',
+          'Hasil pada koin tidak memengaruhi hasil pada dadu, sehingga $A$ dan $B$ adalah dua kejadian saling bebas.',
+          'Hitung peluang irisan keduanya: $P(A \\cap B) = P(A) \\times P(B) = \\frac{1}{2} \\times \\frac{1}{3} = \\frac{1}{6}$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 125" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="105" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <circle cx="95" cy="62" r="32" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <text x="95" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Koin (G)</text>
+            <text x="95" y="76" text-anchor="middle" font-size="11" fill="#fef3c7">P = 1/2</text>
+            <text x="165" y="67" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">×</text>
+            <rect x="195" y="30" width="64" height="64" rx="14" fill="#1e3a8a"/>
+            <text x="227" y="59" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Dadu &gt;4</text>
+            <text x="227" y="76" text-anchor="middle" font-size="11" fill="#7dd3fc">P = 1/3</text>
+            <text x="288" y="67" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">=</text>
+            <rect x="312" y="34" width="82" height="56" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="353" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">P(A ∩ B)</text>
+            <text x="353" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#0284c7">1/6</text>
+          </svg>`
+      },
+      {
+        id: 7,
+        judul: 'Kejadian Bersyarat',
+        kategori: 'Hubungan Dua Kejadian',
+        konsep: `<strong>Kejadian bersyarat</strong> adalah kejadian di mana peluang terjadinya kejadian $B$ bergantung pada atau dipengaruhi oleh kejadian $A$ yang telah terjadi lebih dahulu. Peluang terjadinya kejadian $B$ dengan syarat kejadian $A$ telah terjadi ditulis $P(B|A)$. Contohnya adalah pengambilan bola dari kotak <em>tanpa pengembalian</em>.`,
+        rumus: `$$P(B|A) = \\frac{P(A \\cap B)}{P(A)}, \\quad \\text{dengan } P(A) > 0$$`,
+        simbol: [
+          { sym: '$P(B|A)$', desc: 'Peluang terjadinya $B$ dengan syarat $A$ telah terjadi' },
+          { sym: '$P(A \\cap B)$', desc: 'Peluang kejadian $A$ dan $B$ terjadi' },
+          { sym: '$P(A)$', desc: 'Peluang kejadian $A$ sebagai syarat awal' }
+        ],
+        contoh: 'Sebuah kotak berisi $4$ bola merah dan $6$ bola putih. Diambil dua bola satu per satu secara acak <strong>tanpa pengembalian</strong>. Jika pengambilan pertama terambil bola merah, tentukan peluang pengambilan kedua terambil bola merah juga!',
+        langkah: [
+          'Kondisi awal: terdapat $4$ bola merah dan $6$ bola putih, sehingga total $n(S) = 10$ bola.',
+          'Misalkan $M_1$ = pengambilan pertama bola merah, dan $M_2$ = pengambilan kedua bola merah.',
+          'Karena $M_1$ telah terjadi dan bola <strong>tidak dikembalikan</strong>, sisa bola merah sekarang tinggal $4 - 1 = 3$ bola, dan total sisa bola adalah $10 - 1 = 9$ bola.',
+          'Maka peluang terambil merah kedua dengan syarat pertama merah adalah $P(M_2 | M_1) = \\frac{3}{9} = \\frac{1}{3}$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 130" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="24" y="25" width="145" height="80" rx="12" fill="#e0f2fe" stroke="#0284c7"/>
+            <text x="96" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Awal: 4M + 6P = 10</text>
+            <text x="96" y="68" text-anchor="middle" font-size="11" fill="#334155">Ambil 1 Merah</text>
+            <text x="96" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">(Tanpa Dikembalikan)</text>
+            <path d="M178 65 L218 65" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <rect x="228" y="25" width="168" height="80" rx="12" fill="#1e3a8a"/>
+            <text x="312" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#7dd3fc">Sisa: 3M + 6P = 9</text>
+            <text x="312" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">P(M₂ | M₁) = 3/9 = 1/3</text>
+            <text x="312" y="88" text-anchor="middle" font-size="10" fill="#cbd5e1">Ruang sampel berkurang!</text>
+          </svg>`
+      },
+      {
+        id: 8,
+        judul: 'Aturan Penjumlahan Peluang',
+        kategori: 'Aturan Peluang',
+        konsep: `<strong>Aturan penjumlahan peluang</strong> digunakan untuk menghitung peluang gabungan dua kejadian $A$ atau $B$ (ditulis $A \\cup B$). Secara umum, peluang $A$ atau $B$ sama dengan jumlah peluang masing-masing kejadian dikurangi peluang irisan keduanya agar elemen yang sama tidak terhitung dua kali.`,
+        rumus: `$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$`,
+        simbol: [
+          { sym: '$P(A \\cup B)$', desc: 'Peluang terjadinya kejadian $A$ atau $B$' },
+          { sym: '$P(A)$', desc: 'Peluang terjadinya kejadian $A$' },
+          { sym: '$P(B)$', desc: 'Peluang terjadinya kejadian $B$' },
+          { sym: '$P(A \\cap B)$', desc: 'Peluang irisan kejadian $A$ dan $B$' }
+        ],
+        contoh: 'Dari satu set kartu bridge ($52$ kartu), diambil satu kartu secara acak. Tentukan peluang terambilnya kartu bernomor $10$ atau kartu bergambar Hati (Heart)!',
+        langkah: [
+          'Total kartu dalam satu set kartu bridge adalah $n(S) = 52$.',
+          'Misalkan $A$ = kartu bernomor $10$. Terdapat $4$ kartu bernomor $10$ (sekop, hati, keriting, wajik), sehingga $P(A) = \\frac{4}{52}$.',
+          'Misalkan $B$ = kartu bergambar Hati. Terdapat $13$ kartu Hati, sehingga $P(B) = \\frac{13}{52}$.',
+          'Irisan $A \\cap B$ adalah kartu bernomor $10$ Hati, yang berjumlah $1$ kartu, maka $P(A \\cap B) = \\frac{1}{52}$.',
+          'Gunakan aturan penjumlahan: $P(A \\cup B) = \\frac{4}{52} + \\frac{13}{52} - \\frac{1}{52} = \\frac{16}{52} = \\frac{4}{13}$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 135" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="115" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <circle cx="155" cy="68" r="42" fill="#38bdf8" fill-opacity="0.45" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="215" cy="68" r="42" fill="#1e3a8a" fill-opacity="0.35" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="128" y="72" font-size="12" font-weight="bold" fill="#0f172a">A (4/52)</text>
+            <text x="235" y="72" font-size="12" font-weight="bold" fill="#0f172a">B (13/52)</text>
+            <text x="185" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">1/52</text>
+            <text x="335" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">P(A ∪ B) =</text>
+            <text x="335" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#0284c7">16/52 = 4/13</text>
+          </svg>`
+      },
+      {
+        id: 9,
+        judul: 'Kejadian Saling Lepas',
+        kategori: 'Aturan Peluang',
+        konsep: `Dua kejadian $A$ dan $B$ disebut <strong>saling lepas</strong> (mutually exclusive) apabila kedua kejadian tersebut tidak mungkin terjadi secara bersamaan dalam satu percobaan. Artinya, irisan keduanya merupakan himpunan kosong ($A \\cap B = \\emptyset$), sehingga $P(A \\cap B) = 0$.`,
+        rumus: `$$P(A \\cup B) = P(A) + P(B), \\quad \\text{karena } P(A \\cap B) = 0$$`,
+        simbol: [
+          { sym: '$A \\cap B = \\emptyset$', desc: 'Tidak ada titik sampel persekutuan antara $A$ dan $B$' },
+          { sym: '$P(A \\cup B)$', desc: 'Peluang terjadinya $A$ atau $B$' }
+        ],
+        contoh: 'Sebuah dadu bermata enam dilempar satu kali. Tentukan peluang munculnya mata dadu bilangan ganjil atau mata dadu bilangan genap!',
+        langkah: [
+          'Ruang sampel pelemparan dadu: $S = \\{1, 2, 3, 4, 5, 6\\}$, dengan $n(S) = 6$.',
+          'Kejadian $A$ (mata dadu ganjil): $A = \\{1, 3, 5\\} \\Rightarrow P(A) = \\frac{3}{6}$.',
+          'Kejadian $B$ (mata dadu genap): $B = \\{2, 4, 6\\} \\Rightarrow P(B) = \\frac{3}{6}$.',
+          'Tidak ada bilangan yang sekaligus ganjil dan genap ($A \\cap B = \\emptyset$), sehingga $A$ dan $B$ saling lepas.',
+          'Hitung $P(A \\cup B) = P(A) + P(B) = \\frac{3}{6} + \\frac{3}{6} = \\frac{6}{6} = 1$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 130" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <circle cx="120" cy="65" r="38" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="120" y="61" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">A = {1,3,5}</text>
+            <text x="120" y="78" text-anchor="middle" font-size="11" fill="#0369a1">P(A) = 3/6</text>
+            <circle cx="250" cy="65" r="38" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/>
+            <text x="250" y="61" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">B = {2,4,6}</text>
+            <text x="250" y="78" text-anchor="middle" font-size="11" fill="#1e3a8a">P(B) = 3/6</text>
+            <text x="350" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">Terpisah</text>
+            <text x="350" y="78" text-anchor="middle" font-size="11" fill="#475569">A ∩ B = ∅</text>
+          </svg>`
+      },
+      {
+        id: 10,
+        judul: 'Kejadian Tidak Saling Lepas',
+        kategori: 'Aturan Peluang',
+        konsep: `Dua kejadian $A$ dan $B$ disebut <strong>tidak saling lepas</strong> apabila kedua kejadian tersebut dapat terjadi secara bersamaan, artinya memiliki minimal satu titik sampel persekutuan ($A \\cap B \\neq \\emptyset$). Oleh karena itu, dalam menghitung peluang gabungannya, peluang irisan $P(A \\cap B)$ harus dikurangkan.`,
+        rumus: `$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B), \\quad \\text{dengan } P(A \\cap B) > 0$$`,
+        simbol: [
+          { sym: '$A \\cap B \\neq \\emptyset$', desc: 'Terdapat anggota yang termasuk dalam kejadian $A$ sekaligus $B$' },
+          { sym: '$P(A \\cap B)$', desc: 'Peluang irisan $A$ dan $B$ yang bernilai positif' }
+        ],
+        contoh: 'Sebuah dadu bermata enam dilempar satu kali. Tentukan peluang munculnya mata dadu bilangan prima atau mata dadu bilangan genap!',
+        langkah: [
+          'Ruang sampel: $S = \\{1, 2, 3, 4, 5, 6\\}$, dengan $n(S) = 6$.',
+          'Kejadian $A$ (bilangan prima): $A = \\{2, 3, 5\\} \\Rightarrow P(A) = \\frac{3}{6}$.',
+          'Kejadian $B$ (bilangan genap): $B = \\{2, 4, 6\\} \\Rightarrow P(B) = \\frac{3}{6}$.',
+          'Irisan kedua kejadian: $A \\cap B = \\{2\\}$ (angka $2$ adalah bilangan prima sekaligus genap), sehingga $P(A \\cap B) = \\frac{1}{6}$.',
+          'Hitung $P(A \\cup B) = \\frac{3}{6} + \\frac{3}{6} - \\frac{1}{6} = \\frac{5}{6}$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 130" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <circle cx="155" cy="65" r="42" fill="#38bdf8" fill-opacity="0.4" stroke="#0284c7" stroke-width="2.5"/>
+            <circle cx="220" cy="65" r="42" fill="#2563eb" fill-opacity="0.35" stroke="#1e3a8a" stroke-width="2.5"/>
+            <text x="132" y="69" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">3, 5</text>
+            <text x="188" y="69" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">2</text>
+            <text x="242" y="69" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">4, 6</text>
+            <text x="342" y="60" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Irisan = {2}</text>
+            <text x="342" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#0284c7">P(A ∪ B) = 5/6</text>
+          </svg>`
+      },
+      {
+        id: 11,
+        judul: 'Aturan Perkalian Peluang',
+        kategori: 'Aturan Peluang',
+        konsep: `<strong>Aturan perkalian peluang</strong> digunakan untuk menghitung peluang terjadinya dua kejadian $A$ dan $B$ secara berurutan atau bersamaan (kata kunci: <strong>“dan”</strong>). Secara umum, peluang $A$ dan $B$ adalah hasil kali peluang kejadian pertama dengan peluang kejadian kedua setelah kejadian pertama terjadi.`,
+        rumus: `$$P(A \\cap B) = P(A) \\times P(B|A)$$`,
+        simbol: [
+          { sym: '$P(A \\cap B)$', desc: 'Peluang terjadinya kejadian $A$ dan $B$' },
+          { sym: '$P(A)$', desc: 'Peluang kejadian pertama ($A$)' },
+          { sym: '$P(B|A)$', desc: 'Peluang kejadian kedua ($B$) dengan syarat $A$ telah terjadi' }
+        ],
+        contoh: 'Dalam sebuah keranjang terdapat $6$ jeruk manis dan $4$ jeruk asam. Jika diambil $2$ jeruk satu per satu secara acak <strong>tanpa pengembalian</strong>, tentukan peluang keduanya adalah jeruk manis!',
+        langkah: [
+          'Total jeruk mula-mula: $6 + 4 = 10$ jeruk.',
+          'Misalkan $M_1$ = terambil jeruk manis pada pengambilan pertama. Peluangnya $P(M_1) = \\frac{6}{10}$.',
+          'Setelah $1$ jeruk manis terambil dan tidak dikembalikan, tersisa $5$ jeruk manis dari total $9$ jeruk.',
+          'Misalkan $M_2|M_1$ = terambil jeruk manis kedua setelah yang pertama manis, maka $P(M_2|M_1) = \\frac{5}{9}$.',
+          'Gunakan aturan perkalian: $P(M_1 \\cap M_2) = \\frac{6}{10} \\times \\frac{5}{9} = \\frac{30}{90} = \\frac{1}{3}$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 130" class="w-full max-w-md mx-auto">
+            <rect x="10" y="10" width="400" height="110" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="26" y="34" width="108" height="60" rx="12" fill="#0284c7"/>
+            <text x="80" y="58" text-anchor="middle" font-size="11" fill="#e0f2fe">Ambil 1 (Manis)</text>
+            <text x="80" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">P(M₁) = 6/10</text>
+            <text x="152" y="69" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">×</text>
+            <rect x="170" y="34" width="118" height="60" rx="12" fill="#1e3a8a"/>
+            <text x="229" y="58" text-anchor="middle" font-size="11" fill="#7dd3fc">Ambil 2 (Manis)</text>
+            <text x="229" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">P(M₂|M₁) = 5/9</text>
+            <text x="304" y="69" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">=</text>
+            <rect x="320" y="34" width="76" height="60" rx="12" fill="#10b981"/>
+            <text x="358" y="58" text-anchor="middle" font-size="11" fill="#ecfdf5">Hasil</text>
+            <text x="358" y="78" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">1/3</text>
+          </svg>`
+      },
+      {
+        id: 12,
+        judul: 'Perbedaan Perkalian Kejadian Bebas dan Bersyarat',
+        kategori: 'Sintesis & Perbandingan',
+        konsep: `Perbedaan mendasar antara perkalian <strong>kejadian saling bebas</strong> dan <strong>kejadian bersyarat</strong> terletak pada <em>perubahan ruang sampel ($n(S)$) dan banyaknya titik sampel kejadian kedua</em> setelah kejadian pertama terjadi. Pada kejadian bebas (misalnya dengan pengembalian), kondisi percobaan kedua tetap identik dengan percobaan pertama sehingga $P(B|A) = P(B)$. Pada kejadian bersyarat (tanpa pengembalian), kondisi percobaan kedua berubah karena kejadian pertama mengurangi anggota ruang sampel.`,
+        rumus: `$$\\text{Bebas: } P(A \\cap B) = P(A) \\cdot P(B) \\quad \\text{vs} \\quad \\text{Bersyarat: } P(A \\cap B) = P(A) \\cdot P(B|A)$$`,
+        simbol: [
+          { sym: '$P(B|A) = P(B)$', desc: 'Ciri kejadian saling bebas (ruang sampel tidak berubah)' },
+          { sym: '$P(B|A) \\neq P(B)$', desc: 'Ciri kejadian bersyarat (ruang sampel berubah setelah $A$)' }
+        ],
+        contoh: 'Kotak berisi $3$ bola merah dan $2$ bola biru ($5$ bola). Diambil $2$ bola berurutan. Bandingkan peluang terambil keduanya merah jika: (a) bola pertama <strong>dikembalikan</strong>, dan (b) bola pertama <strong>tidak dikembalikan</strong>!',
+        langkah: [
+          '<strong>Kasus (a) Dengan Pengembalian (Kejadian Saling Bebas):</strong>',
+          'Pengambilan 1 merah: $P(M_1) = \\frac{3}{5}$. Karena bola dikembalikan, jumlah bola kembali $3$ merah dari $5$ bola.',
+          'Pengambilan 2 merah: $P(M_2) = \\frac{3}{5}$. Maka $P(M_1 \\cap M_2) = \\frac{3}{5} \\times \\frac{3}{5} = \\frac{9}{25} = 0{,}36$.',
+          '<strong>Kasus (b) Tanpa Pengembalian (Kejadian Bersyarat):</strong>',
+          'Pengambilan 1 merah: $P(M_1) = \\frac{3}{5}$. Karena bola tidak dikembalikan, tersisa $2$ merah dari $4$ bola.',
+          'Pengambilan 2 merah: $P(M_2|M_1) = \\frac{2}{4} = \\frac{1}{2}$. Maka $P(M_1 \\cap M_2) = \\frac{3}{5} \\times \\frac{1}{2} = \\frac{3}{10} = 0{,}30$.'
+        ],
+        svg: `
+          <svg viewBox="0 0 420 140" class="w-full max-w-md mx-auto">
+            <rect x="8" y="8" width="196" height="124" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="106" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">1. Saling Bebas</text>
+            <text x="106" y="48" text-anchor="middle" font-size="10" fill="#0369a1">(Dengan Pengembalian)</text>
+            <text x="106" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">3/5 × 3/5 = 9/25</text>
+            <text x="106" y="96" text-anchor="middle" font-size="10" fill="#334155">n(S) tetap = 5</text>
+            <text x="106" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#0284c7">(36%)</text>
+
+            <rect x="216" y="8" width="196" height="124" rx="14" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+            <text x="314" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">2. Bersyarat</text>
+            <text x="314" y="48" text-anchor="middle" font-size="10" fill="#7dd3fc">(Tanpa Pengembalian)</text>
+            <text x="314" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="#fde047">3/5 × 2/4 = 3/10</text>
+            <text x="314" y="96" text-anchor="middle" font-size="10" fill="#cbd5e1">n(S) berkurang: 5 → 4</text>
+            <text x="314" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#38bdf8">(30%)</text>
+          </svg>`
+      }
+    ];
+
+    // 10 Soal Pilihan Ganda (5 Opsi A-E)
+    const PG_QUESTIONS = [
+      {
+        id: 1,
+        topik: 'Peluang Suatu Kejadian',
+        soal: 'Dua buah dadu bermata enam yang setimbang dilempar secara bersamaan satu kali. Peluang munculnya mata dadu berjumlah $9$ adalah $\\dots$',
+        opsi: ['$\\frac{1}{12}$', '$\\frac{1}{9}$', '$\\frac{1}{6}$', '$\\frac{5}{36}$', '$\\frac{2}{9}$'],
+        kunci: 1, // B: 4/36 = 1/9
+        pembahasan: 'Ruang sampel pelemparan dua dadu memiliki $n(S) = 6 \\times 6 = 36$ titik sampel. Kejadian $A$ (jumlah mata dadu $9$) adalah $A = \\{(3,6), (4,5), (5,4), (6,3)\\}$, sehingga $n(A) = 4$. Maka $P(A) = \\frac{4}{36} = \\frac{1}{9}$.'
+      },
+      {
+        id: 2,
+        topik: 'Frekuensi Harapan',
+        soal: 'Tiga keping uang logam dilempar undi secara bersamaan sebanyak $160$ kali. Frekuensi harapan munculnya tepat dua sisi Gambar adalah $\\dots$',
+        opsi: ['$20$ kali', '$40$ kali', '$60$ kali', '$80$ kali', '$120$ kali'],
+        kunci: 2, // C: 3/8 * 160 = 60
+        pembahasan: 'Ruang sampel $3$ koin memiliki $n(S) = 2^3 = 8$. Kejadian muncul tepat dua Gambar: $A = \\{(A,G,G), (G,A,G), (G,G,A)\\}$, sehingga $n(A) = 3$. Peluangnya $P(A) = \\frac{3}{8}$. Frekuensi harapan $F_h = \\frac{3}{8} \\times 160 = 60$ kali.'
+      },
+      {
+        id: 3,
+        topik: 'Peluang Komplemen',
+        soal: 'Dalam sebuah seleksi beasiswa, peluang seorang peserta dinyatakan lulus adalah $0{,}28$. Jika terdapat $250$ peserta yang mengikuti seleksi tersebut, perkiraan banyak peserta yang <strong>tidak lulus</strong> adalah $\\dots$',
+        opsi: ['$70$ orang', '$125$ orang', '$160$ orang', '$180$ orang', '$222$ orang'],
+        kunci: 3, // D: (1 - 0.28) * 250 = 0.72 * 250 = 180
+        pembahasan: 'Peluang tidak lulus merupakan komplemen dari lulus: $P(L^c) = 1 - P(L) = 1 - 0{,}28 = 0{,}72$. Banyak peserta yang diperkirakan tidak lulus adalah $F_h = 0{,}72 \\times 250 = 180$ orang.'
+      },
+      {
+        id: 4,
+        topik: 'Kejadian Saling Lepas',
+        soal: 'Dari sebuah kantong berisi $8$ kelereng merah, $5$ kelereng hijau, dan $7$ kelereng kuning, diambil sebuah kelereng secara acak. Peluang terambilnya kelereng berwarna merah atau kuning adalah $\\dots$',
+        opsi: ['$\\frac{1}{4}$', '$\\frac{2}{5}$', '$\\frac{13}{20}$', '$\\frac{3}{4}$', '$\\frac{4}{5}$'],
+        kunci: 3, // D: (8+7)/20 = 15/20 = 3/4
+        pembahasan: 'Total kelereng $n(S) = 8 + 5 + 7 = 20$. Kejadian terambil merah ($M$) dan kuning ($K$) saling lepas karena satu kelereng tidak mungkin berwarna merah sekaligus kuning. Maka $P(M \\cup K) = P(M) + P(K) = \\frac{8}{20} + \\frac{7}{20} = \\frac{15}{20} = \\frac{3}{4}$.'
+      },
+      {
+        id: 5,
+        topik: 'Kejadian Tidak Saling Lepas',
+        soal: 'Kartu bernomor $1$ sampai $20$ dikocok dan diambil satu kartu secara acak. Peluang terambilnya kartu bernomor kelipatan $3$ atau kelipatan $4$ adalah $\\dots$',
+        opsi: ['$\\frac{9}{20}$', '$\\frac{1}{2}$', '$\\frac{11}{20}$', '$\\frac{3}{5}$', '$\\frac{13}{20}$'],
+        kunci: 1, // B: Kelipatan 3 = {3,6,9,12,15,18} (6), Kelipatan 4 = {4,8,12,16,20} (5), Irisan = {12} (1) -> (6+5-1)/20 = 10/20 = 1/2
+        pembahasan: 'Total kartu $n(S) = 20$. Kelipatan $3$: $A = \\{3,6,9,12,15,18\\} \\Rightarrow n(A)=6$. Kelipatan $4$: $B = \\{4,8,12,16,20\\} \\Rightarrow n(B)=5$. Irisan (kelipatan $12$): $A \\cap B = \\{12\\} \\Rightarrow n(A \\cap B)=1$. Maka $P(A \\cup B) = \\frac{6}{20} + \\frac{5}{20} - \\frac{1}{20} = \\frac{10}{20} = \\frac{1}{2}$.'
+      },
+      {
+        id: 6,
+        topik: 'Kejadian Saling Bebas',
+        soal: 'Peluang Andi lulus ujian adalah $0{,}8$ dan peluang Budi lulus ujian adalah $0{,}75$. Jika kelulusan keduanya tidak saling memengaruhi, peluang Andi lulus dan Budi tidak lulus adalah $\\dots$',
+        opsi: ['$0{,}15$', '$0{,}20$', '$0{,}25$', '$0{,}60$', '$0{,}85$'],
+        kunci: 1, // B: 0.8 * (1 - 0.75) = 0.8 * 0.25 = 0.20
+        pembahasan: 'Diketahui $P(A) = 0{,}8$ dan $P(B) = 0{,}75$, maka peluang Budi tidak lulus adalah $P(B^c) = 1 - 0{,}75 = 0{,}25$. Karena saling bebas: $P(A \\cap B^c) = P(A) \\times P(B^c) = 0{,}8 \\times 0{,}25 = 0{,}20$.'
+      },
+      {
+        id: 7,
+        topik: 'Kejadian Bersyarat',
+        soal: 'Sebuah kotak berisi $5$ bola merah dan $3$ bola putih. Diambil dua bola satu per satu secara acak <strong>tanpa pengembalian</strong>. Peluang terambilnya bola pertama merah dan bola kedua putih adalah $\\dots$',
+        opsi: ['$\\frac{15}{64}$', '$\\frac{15}{56}$', '$\\frac{3}{8}$', '$\\frac{5}{14}$', '$\\frac{1}{2}$'],
+        kunci: 1, // B: (5/8) * (3/7) = 15/56
+        pembahasan: 'Pengambilan pertama merah: $P(M_1) = \\frac{5}{8}$. Karena tanpa pengembalian, total bola tersisa $7$ dengan bola putih tetap $3$. Peluang pengambilan kedua putih: $P(P_2|M_1) = \\frac{3}{7}$. Jadi $P(M_1 \\cap P_2) = \\frac{5}{8} \\times \\frac{3}{7} = \\frac{15}{56}$.'
+      },
+      {
+        id: 8,
+        topik: 'Aturan Perkalian (Dengan Pengembalian)',
+        soal: 'Kotak A berisi $4$ bola hijau dan $6$ bola biru. Jika diambil $2$ bola satu per satu <strong>dengan pengembalian</strong>, peluang terambilnya kedua bola berwarna hijau adalah $\\dots$',
+        opsi: ['$\\frac{2}{15}$', '$\\frac{4}{25}$', '$\\frac{6}{25}$', '$\\frac{9}{25}$', '$\\frac{2}{5}$'],
+        kunci: 1, // B: (4/10) * (4/10) = 16/100 = 4/25
+        pembahasan: 'Total bola $n(S) = 4 + 6 = 10$. Karena pengambilan dilakukan dengan pengembalian, kedua kejadian saling bebas. $P(H_1) = \\frac{4}{10} = \\frac{2}{5}$ dan $P(H_2) = \\frac{2}{5}$. Maka $P(H_1 \\cap H_2) = \\frac{2}{5} \\times \\frac{2}{5} = \\frac{4}{25}$.'
+      },
+      {
+        id: 9,
+        topik: 'Kejadian Bersyarat (Tabel/Irisan)',
+        soal: 'Diketahui dua kejadian $A$ dan $B$ dengan $P(A) = 0{,}5$, $P(B) = 0{,}4$, dan $P(A \\cap B) = 0{,}2$. Nilai dari peluang bersyarat $P(B|A)$ adalah $\\dots$',
+        opsi: ['$0{,}10$', '$0{,}25$', '$0{,}40$', '$0{,}50$', '$0{,}80$'],
+        kunci: 2, // C: 0.2 / 0.5 = 0.40
+        pembahasan: 'Berdasarkan definisi peluang kejadian bersyarat: $P(B|A) = \\frac{P(A \\cap B)}{P(A)} = \\frac{0{,}2}{0{,}5} = \\frac{2}{5} = 0{,}40$.'
+      },
+      {
+        id: 10,
+        topik: 'Aplikasi Aturan Penjumlahan',
+        soal: 'Di kelas XI-A yang berjumlah $36$ siswa, terdapat $20$ siswa gemar Matematika, $18$ siswa gemar Fisika, dan $6$ siswa gemar keduanya. Jika dipilih satu siswa secara acak, peluang terpilih siswa yang gemar Matematika atau Fisika adalah $\\dots$',
+        opsi: ['$\\frac{2}{3}$', '$\\frac{3}{4}$', '$\\frac{8}{9}$', '$\\frac{11}{12}$', '$\\frac{19}{18}$'],
+        kunci: 2, // C: (20 + 18 - 6)/36 = 32/36 = 8/9
+        pembahasan: 'Gunakan aturan penjumlahan kejadian tidak saling lepas: $P(M \\cup F) = P(M) + P(F) - P(M \\cap F) = \\frac{20}{36} + \\frac{18}{36} - \\frac{6}{36} = \\frac{32}{36} = \\frac{8}{9}$.'
+      }
+    ];
+
+    // 7 Soal Essay + Rubrik Penilaian & Kata Kunci Penilaian Otomatis
+    const ESSAY_QUESTIONS = [
+      {
+        id: 1,
+        topik: 'Ruang Sampel & Peluang Kejadian',
+        soal: 'Sebuah koin logam dan sebuah dadu bermata enam dilempar bersamaan satu kali. Tuliskan seluruh anggota ruang sampel $S$, tentukan banyak titik sampel $n(S)$, dan hitunglah peluang munculnya sisi Angka pada koin sekaligus mata dadu bilangan ganjil!',
+        keywords: ['12', '1/4', '3/12', '0,25', '0.25', 'ganjil'],
+        rubrik: 'Menuliskan ruang sampel lengkap (3 poin), menentukan $n(S)=12$ dan $n(A)=3$ (3 poin), menghitung hasil akhir $P(A) = \\frac{3}{12} = \\frac{1}{4}$ (4 poin).',
+        pembahasan: '1. Ruang sampel $S = \\{(A,1),(A,2),(A,3),(A,4),(A,5),(A,6),(G,1),(G,2),(G,3),(G,4),(G,5),(G,6)\\}$, sehingga $n(S) = 12$.\n2. Kejadian $A$ (Angka dan dadu ganjil) $= \\{(A,1), (A,3), (A,5)\\}$, sehingga $n(A) = 3$.\n3. Peluang $P(A) = \\frac{n(A)}{n(S)} = \\frac{3}{12} = \\frac{1}{4}$ (atau $0{,}25$).'
+      },
+      {
+        id: 2,
+        topik: 'Frekuensi Harapan & Komplemen',
+        soal: 'Dalam sebuah kotak terdapat $20$ lampu, dan $3$ di antaranya rusak. Jika dilakukan pengujian pengambilan $1$ lampu secara acak (dengan pengembalian) sebanyak $100$ kali, tentukan peluang terambilnya lampu yang <strong>baik</strong> dan hitung frekuensi harapan terambilnya lampu baik tersebut!',
+        keywords: ['17/20', '0,85', '0.85', '85', 'komplemen'],
+        rubrik: 'Menghitung peluang lampu rusak $\\frac{3}{20}$ (2 poin), menghitung peluang lampu baik $1 - \\frac{3}{20} = \\frac{17}{20}$ (4 poin), menghitung frekuensi harapan $85$ kali (4 poin).',
+        pembahasan: '1. Peluang terambil lampu rusak: $P(R) = \\frac{3}{20}$.\n2. Peluang terambil lampu baik (komplemen): $P(R^c) = 1 - \\frac{3}{20} = \\frac{17}{20} = 0{,}85$.\n3. Frekuensi harapan lampu baik dalam $100$ kali pengujian: $F_h = \\frac{17}{20} \\times 100 = 85$ kali.'
+      },
+      {
+        id: 3,
+        topik: 'Kejadian Saling Lepas vs Tidak Saling Lepas',
+        soal: 'Jelaskan perbedaan antara dua kejadian <strong>saling lepas</strong> dan <strong>tidak saling lepas</strong> beserta rumus peluang gabungannya masing-masing! Berikan masing-masing $1$ contoh dalam pelemparan sebuah dadu.',
+        keywords: ['irisan', 'kosong', '0', 'p(a) + p(b)', 'dikurangi', 'bersamaan'],
+        rubrik: 'Menjelaskan definisi & irisan kedua kejadian (4 poin), menuliskan kedua rumus dengan benar (3 poin), memberikan contoh tepat pada pelemparan dadu (3 poin).',
+        pembahasan: '1. <strong>Kejadian Saling Lepas:</strong> Dua kejadian yang tidak dapat terjadi bersamaan ($A \\cap B = \\emptyset$), rumus $P(A \\cup B) = P(A) + P(B)$. Contoh: Muncul mata dadu $1$ atau mata dadu $6$.\n2. <strong>Kejadian Tidak Saling Lepas:</strong> Dua kejadian yang memiliki irisan ($A \\cap B \\neq \\emptyset$), rumus $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. Contoh: Muncul mata dadu genap $\\{2,4,6\\}$ atau mata dadu prima $\\{2,3,5\\}$ (beririsan di angka $2$).'
+      },
+      {
+        id: 4,
+        topik: 'Aturan Penjumlahan Peluang',
+        soal: 'Sebuah kartu diambil secara acak dari satu set kartu bridge ($52$ kartu). Hitunglah peluang terambilnya kartu King atau kartu berwarna Merah! Tuliskan langkah-langkah penyelesaiannya.',
+        keywords: ['4/52', '26/52', '2/52', '28/52', '7/13'],
+        rubrik: 'Menentukan $P(\\text{King}) = \\frac{4}{52}$ dan $P(\\text{Merah}) = \\frac{26}{52}$ (3 poin), mengidentifikasi irisan $2$ King merah (3 poin), menghitung hasil akhir $\\frac{28}{52} = \\frac{7}{13}$ (4 poin).',
+        pembahasan: '1. Total kartu $n(S) = 52$.\n2. Banyak kartu King $n(K) = 4 \\Rightarrow P(K) = \\frac{4}{52}$.\n3. Banyak kartu Merah (Hati & Wajik) $n(M) = 26 \\Rightarrow P(M) = \\frac{26}{52}$.\n4. Kartu yang merupakan King sekaligus Merah ada $2$ (King Hati & King Wajik), sehingga $P(K \\cap M) = \\frac{2}{52}$.\n5. $P(K \\cup M) = \\frac{4}{52} + \\frac{26}{52} - \\frac{2}{52} = \\frac{28}{52} = \\frac{7}{13}$.'
+      },
+      {
+        id: 5,
+        topik: 'Kejadian Saling Bebas',
+        soal: 'Kotak I berisi $3$ bola merah dan $2$ bola putih. Kotak II berisi $4$ bola merah dan $6$ bola putih. Dari masing-masing kotak diambil $1$ bola secara acak. Hitunglah peluang terambilnya bola merah dari Kotak I <strong>dan</strong> bola putih dari Kotak II!',
+        keywords: ['3/5', '6/10', '18/50', '9/25', '0,36', '0.36'],
+        rubrik: 'Menentukan $P(M_I) = \\frac{3}{5}$ (3 poin), menentukan $P(P_{II}) = \\frac{6}{10}$ (3 poin), mengalikan keduanya hingga hasil sederhana $\\frac{9}{25}$ (4 poin).',
+        pembahasan: '1. Pengambilan dari Kotak I dan Kotak II saling bebas.\n2. Peluang bola merah dari Kotak I: $P(M_I) = \\frac{3}{3+2} = \\frac{3}{5}$.\n3. Peluang bola putih dari Kotak II: $P(P_{II}) = \\frac{6}{4+6} = \\frac{6}{10} = \\frac{3}{5}$.\n4. $P(M_I \\cap P_{II}) = \\frac{3}{5} \\times \\frac{3}{5} = \\frac{9}{25}$ (atau $0{,}36$).'
+      },
+      {
+        id: 6,
+        topik: 'Kejadian Bersyarat & Aturan Perkalian',
+        soal: 'Dalam sebuah tas terdapat $7$ buku Matematika dan $3$ buku Bahasa Inggris. Rina mengambil $2$ buku satu per satu secara acak <strong>tanpa pengembalian</strong>. Tentukan peluang buku pertama yang terambil adalah buku Matematika dan buku kedua juga buku Matematika!',
+        keywords: ['7/10', '6/9', '42/90', '7/15'],
+        rubrik: 'Menentukan $P(M_1) = \\frac{7}{10}$ (3 poin), menentukan peluang bersyarat $P(M_2|M_1) = \\frac{6}{9}$ (3 poin), menghitung hasil akhir $\\frac{42}{90} = \\frac{7}{15}$ (4 poin).',
+        pembahasan: '1. Total buku mula-mula $n(S) = 7 + 3 = 10$.\n2. Peluang buku pertama Matematika: $P(M_1) = \\frac{7}{10}$.\n3. Karena tidak dikembalikan, tersisa $6$ buku Matematika dari total $9$ buku: $P(M_2|M_1) = \\frac{6}{9} = \\frac{2}{3}$.\n4. $P(M_1 \\cap M_2) = \\frac{7}{10} \\times \\frac{6}{9} = \\frac{42}{90} = \\frac{7}{15}$.'
+      },
+      {
+        id: 7,
+        topik: 'Perbandingan Bebas vs Bersyarat',
+        soal: 'Sebuah kotak berisi $4$ kelereng biru dan $6$ kelereng hijau. Jika diambil $2$ kelereng berurutan, buktikan melalui perhitungan bahwa peluang terambilnya kedua kelereng biru akan lebih besar jika dilakukan <strong>dengan pengembalian</strong> dibandingkan <strong>tanpa pengembalian</strong>!',
+        keywords: ['4/10', '3/9', '4/25', '0,16', '2/15', '0,13'],
+        rubrik: 'Menghitung peluang dengan pengembalian $\\frac{4}{25} = 0{,}16$ (4 poin), menghitung peluang tanpa pengembalian $\\frac{2}{15} \\approx 0{,}133$ (4 poin), menyimpulkan perbandingan keduanya (2 poin).',
+        pembahasan: '1. <strong>Dengan pengembalian (bebas):</strong> $P(B_1 \\cap B_2) = \\frac{4}{10} \\times \\frac{4}{10} = \\frac{16}{100} = \\frac{4}{25} = 0{,}16$.\n2. <strong>Tanpa pengembalian (bersyarat):</strong> $P(B_1 \\cap B_2) = \\frac{4}{10} \\times \\frac{3}{9} = \\frac{12}{90} = \\frac{2}{15} \\approx 0{,}133$.\n3. Karena $0{,}16 > 0{,}133$ ($\\frac{4}{25} > \\frac{2}{15}$), terbukti peluang dengan pengembalian lebih besar.'
+      }
+    ];
+
+    /* =========================================================================
+       2. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+    ========================================================================= */
+    const STORAGE_KEY = 'mpi_peluang_sma_xi_v1';
+
+    let appState = {
+      currentPage: 'petunjuk',
+      visitedPages: ['petunjuk'],
+      activeMateriId: 1,
+      contohFilter: 'Semua',
+      activeSimTab: 'dadu',
+      pgAnswers: {}, // { questionId: selectedOptionIndex }
+      essayAnswers: {}, // { questionId: { text, submitted, autoScore, teacherScore } }
+      refleksi: {
+        pemahaman: '',
+        salingBebas: '',
+        bersyarat: '',
+        penjumlahan: '',
+        perkalian: '',
+        salingLepas: '',
+        kesulitanPilihan: [],
+        kesulitanTeks: '',
+        perasaan: '',
+        rencana: '',
+        savedAt: null
+      }
+    };
+
+    // State khusus simulasi (tidak perlu ke localStorage agar fresh saat eksperimen)
+    let simState = {
+      dadu: {
+        lastValue: 1,
+        history: [],
+        counts: [0, 0, 0, 0, 0, 0]
+      },
+      koin: {
+        lastSingle: 'A',
+        singleCounts: { A: 0, G: 0 },
+        doubleHistory: [],
+        doubleCounts: { AA: 0, AG: 0, GA: 0, GG: 0 }
+      },
+      bola: {
+        initRed: 5,
+        initWhite: 5,
+        currRed: 5,
+        currWhite: 5,
+        mode: 'dengan', // 'dengan' | 'tanpa'
+        history: []
+      },
+      venn: {
+        nS: 20,
+        nA: 8,
+        nB: 7,
+        nInter: 3,
+        isMutuallyExclusive: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            pgAnswers: parsed.pgAnswers || {},
+            essayAnswers: parsed.essayAnswers || {},
+            refleksi: { ...appState.refleksi, ...(parsed.refleksi || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Gagal membaca localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Gagal menyimpan ke localStorage:', e);
+      }
+      updateProgressUI();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        error: 'bg-rose-600 text-white border-rose-400',
+        info: 'bg-navy-900 text-white border-sky-400'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 animate-page ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function reRenderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise().catch(err => console.warn('MathJax error:', err));
+      }
+    }
+
+    /* =========================================================================
+       3. NAVIGASI & PROGRESS BAR
+    ========================================================================= */
+    function startLearning(targetPage = null) {
+      document.getElementById('landing-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      navigateTo(targetPage || appState.currentPage || 'petunjuk');
+    }
+
+    function backToLanding() {
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('landing-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar(show) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (show) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function navigateTo(pageId) {
+      appState.currentPage = pageId;
+      if (!appState.visitedPages.includes(pageId)) {
+        appState.visitedPages.push(pageId);
+      }
+      saveState();
+      renderSidebar();
+      renderHeaderAndFooter();
+      renderCurrentPage();
+      toggleSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigatePrev() {
+      const idx = MENU_ITEMS.findIndex(m => m.id === appState.currentPage);
+      if (idx > 0) navigateTo(MENU_ITEMS[idx - 1].id);
+    }
+
+    function navigateNext() {
+      const idx = MENU_ITEMS.findIndex(m => m.id === appState.currentPage);
+      if (idx < MENU_ITEMS.length - 1) navigateTo(MENU_ITEMS[idx + 1].id);
+    }
+
+    function calculateOverallProgress() {
+      // Bobot: Kunjungan 9 menu (45%), PG terjawab (25%), Essay terkirim (20%), Refleksi tersimpan (10%)
+      const visitScore = (appState.visitedPages.length / MENU_ITEMS.length) * 45;
+      const pgCount = Object.keys(appState.pgAnswers).length;
+      const pgScore = (pgCount / PG_QUESTIONS.length) * 25;
+      const essayCount = Object.values(appState.essayAnswers).filter(e => e && e.submitted).length;
+      const essayScore = (essayCount / ESSAY_QUESTIONS.length) * 20;
+      const reflScore = appState.refleksi.savedAt ? 10 : 0;
+      return Math.min(100, Math.round(visitScore + pgScore + essayScore + reflScore));
+    }
+
+    function updateProgressUI() {
+      const pct = calculateOverallProgress();
+      const sbBar = document.getElementById('sidebar-progress-bar');
+      const sbText = document.getElementById('sidebar-progress-text');
+      const topBar = document.getElementById('top-progress-bar');
+      if (sbBar) sbBar.style.width = `${pct}%`;
+      if (sbText) sbText.textContent = `${pct}%`;
+      if (topBar) topBar.style.width = `${pct}%`;
+    }
+
+    function renderSidebar() {
+      const navList = document.getElementById('nav-menu-list');
+      navList.innerHTML = MENU_ITEMS.map(item => {
+        const isActive = item.id === appState.currentPage;
+        const isVisited = appState.visitedPages.includes(item.id);
+        return `
+          <button onclick="navigateTo('${item.id}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            isActive
+              ? 'bg-gradient-to-r from-sky-400 to-blue-500 text-navy-950 font-bold shadow-md'
+              : 'text-slate-300 hover:bg-white/10 hover:text-white'
+          }">
+            <div class="flex items-center gap-2.5 truncate">
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+                isActive ? 'bg-navy-950/20 text-navy-950' : 'bg-white/10 text-sky-300'
+              }">${item.num}</span>
+              <span class="truncate">${item.short}</span>
+            </div>
+            ${
+              isVisited && !isActive
+                ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Sudah dikunjungi"></span>'
+                : ''
+            }
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHeaderAndFooter() {
+      const idx = MENU_ITEMS.findIndex(m => m.id === appState.currentPage);
+      const current = MENU_ITEMS[idx] || MENU_ITEMS[0];
+      document.getElementById('header-badge').textContent = `Menu ${current.num} / ${MENU_ITEMS.length}`;
+      document.getElementById('header-title').textContent = current.title;
+
+      const btnPrev = document.getElementById('btn-prev-page');
+      const btnNext = document.getElementById('btn-next-page');
+      btnPrev.disabled = idx === 0;
+      btnNext.disabled = idx === MENU_ITEMS.length - 1;
+
+      const dotsContainer = document.getElementById('bottom-dots');
+      dotsContainer.innerHTML = MENU_ITEMS.map((m, i) => `
+        <button onclick="navigateTo('${m.id}')" title="${m.title}" class="h-2.5 rounded-full transition-all cursor-pointer ${
+          i === idx ? 'w-7 bg-navy-800' : 'w-2.5 bg-sky-200 hover:bg-sky-400'
+        }"></button>
+      `).join('');
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        currentPage: 'petunjuk',
+        visitedPages: ['petunjuk'],
+        activeMateriId: 1,
+        contohFilter: 'Semua',
+        activeSimTab: 'dadu',
+        pgAnswers: {},
+        essayAnswers: {},
+        refleksi: {
+          pemahaman: '',
+          salingBebas: '',
+          bersyarat: '',
+          penjumlahan: '',
+          perkalian: '',
+          salingLepas: '',
+          kesulitanPilihan: [],
+          kesulitanTeks: '',
+          perasaan: '',
+          rencana: '',
+          savedAt: null
+        }
+      };
+      saveState();
+      navigateTo('petunjuk');
+      showToast('Semua progres pembelajaran berhasil direset.', 'info');
+    }
+
+    /* =========================================================================
+       4. RENDERER TIAP HALAMAN (9 MENU)
+    ========================================================================= */
+    function renderCurrentPage() {
+      const container = document.getElementById('page-content');
+      switch (appState.currentPage) {
+        case 'petunjuk':
+          container.innerHTML = renderPetunjukPage();
+          break;
+        case 'tujuan':
+          container.innerHTML = renderTujuanPage();
+          break;
+        case 'materi':
+          container.innerHTML = renderMateriPage();
+          break;
+        case 'rumus':
+          container.innerHTML = renderRumusPage();
+          break;
+        case 'contoh':
+          container.innerHTML = renderContohPage();
+          break;
+        case 'simulasi':
+          container.innerHTML = renderSimulasiPage();
+          break;
+        case 'latihan':
+          container.innerHTML = renderLatihanPage();
+          break;
+        case 'evaluasi':
+          container.innerHTML = renderEvaluasiPage();
+          break;
+        case 'refleksi':
+          container.innerHTML = renderRefleksiPage();
+          break;
+        default:
+          container.innerHTML = renderPetunjukPage();
+      }
+      reRenderMath();
+    }
+
+    /* ---------------- MENU 1: PETUNJUK PENGGUNAAN ---------------- */
+    function renderPetunjukPage() {
+      const steps = [
+        {
+          no: '01',
+          title: 'Navigasi Terstruktur & Progress Bar',
+          desc: 'Gunakan menu di sidebar kiri (atau ikon menu pada layar ponsel) serta tombol "Sebelumnya" dan "Selanjutnya" di bagian bawah untuk berpindah antarhalaman. Progres belajarmu otomatis tersimpan di browser.',
+          color: 'bg-sky-100 text-navy-800'
+        },
+        {
+          no: '02',
+          title: 'Pelajari 12 Sub-Materi & Visualisasi',
+          desc: 'Buka menu Materi Pembelajaran untuk mempelajari konsep peluang secara bertahap mulai dari ruang sampel hingga kejadian bersyarat, lengkap dengan rumus MathJax, ilustrasi SVG, dan langkah penyelesaian.',
+          color: 'bg-blue-100 text-blue-900'
+        },
+        {
+          no: '03',
+          title: 'Eksplorasi 4 Laboratorium Simulasi Virtual',
+          desc: 'Uji teori peluang secara langsung pada menu Simulasi Peluang melalui pelemparan dadu virtual, koin ganda, pengambilan bola (dengan/tanpa pengembalian), serta Diagram Venn dinamis.',
+          color: 'bg-indigo-100 text-indigo-900'
+        },
+        {
+          no: '04',
+          title: 'Kerjakan Latihan, Evaluasi & Refleksi',
+          desc: 'Uji pemahamanmu pada 10 soal Pilihan Ganda dan 7 soal Essay. Nilai akhir akan dihitung otomatis di halaman Evaluasi Hasil Belajar, lalu tutup sesi dengan mengisi Refleksi Pembelajaran.',
+          color: 'bg-emerald-100 text-emerald-900'
+        }
+      ];
+
+      return `
+        <div class="animate-page space-y-6">
+          <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+            <span class="inline-block px-3 py-1 rounded-full bg-sky-400/20 text-sky-300 text-xs font-bold mb-3">Panduan Pengguna</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Selamat Datang di MPI Peluang Kelas XI!</h2>
+            <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+              Media Pembelajaran Interaktif ini dirancang untuk membantu siswa dan guru mengeksplorasi konsep Probabilitas secara visual, mandiri, dan terukur. Ikuti panduan singkat berikut sebelum memulai.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${steps.map(s => `
+              <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-xs hover:shadow-md transition">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-10 h-10 rounded-xl ${s.color} font-display font-extrabold flex items-center justify-center text-sm">${s.no}</span>
+                  <h3 class="font-bold text-navy-900 text-base sm:text-lg">${s.title}</h3>
+                </div>
+                <p class="text-slate-600 text-sm leading-relaxed">${s.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-navy-800 text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-navy-900 text-sm">Tips Belajar Efektif</h4>
+                <p class="text-xs text-slate-600">Gunakan fitur Simulasi Peluang setelah membaca materi untuk melihat bagaimana frekuensi relatif mendekati peluang teoretis!</p>
+              </div>
+            </div>
+            <button onclick="navigateTo('tujuan')" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-semibold shrink-0 transition cursor-pointer">
+              Lihat Tujuan Pembelajaran →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- MENU 2: TUJUAN PEMBELAJARAN ---------------- */
+    function renderTujuanPage() {
+      const tujuanList = [
+        {
+          no: 1,
+          judul: 'Peluang Kejadian Saling Bebas dan Kejadian Bersyarat',
+          deskripsi: 'Murid mampu menentukan peluang kejadian saling bebas dan kejadian bersyarat melalui analisis percobaan acak (seperti pelemparan koin/dadu dan pengambilan objek dengan atau tanpa pengembalian).',
+          indikator: ['Mengidentifikasi pengaruh kejadian pertama terhadap kejadian kedua', 'Menghitung $P(A \\cap B) = P(A) \\times P(B)$ dan $P(B|A) = \\frac{P(A \\cap B)}{P(A)}$']
+        },
+        {
+          no: 2,
+          judul: 'Aturan Penjumlahan dan Aturan Perkalian Peluang',
+          deskripsi: 'Murid mampu menyelesaikan masalah menggunakan aturan penjumlahan atau perkalian dalam berbagai konteks permasalahan sehari-hari maupun soal matematika.',
+          indikator: ['Membedakan penggunaan kata hubung "atau" (penjumlahan) dan "dan" (perkalian)', 'Menyelesaikan masalah kontekstual multi-tahap dengan tepat']
+        },
+        {
+          no: 3,
+          judul: 'Peluang Dua Kejadian Saling Lepas dan Tidak Saling Lepas',
+          deskripsi: 'Murid mampu menghitung peluang dua kejadian saling lepas dan tidak saling lepas menggunakan representasi himpunan dan diagram Venn.',
+          indikator: ['Menentukan ada tidaknya irisan $A \\cap B$ pada dua kejadian', 'Menerapkan rumus $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$']
+        }
+      ];
+
+      return `
+        <div class="animate-page space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-xs">
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-navy-800 text-xs font-bold">Capaian & Tujuan Pembelajaran</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-3">Target Kompetensi Materi Peluang (Kelas XI)</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2">
+              Setelah mempelajari seluruh rangkaian materi, simulasi, dan latihan pada media pembelajaran ini, murid diharapkan mencapai tiga tujuan utama berikut:
+            </p>
+
+            <div class="mt-6 space-y-4">
+              ${tujuanList.map(t => `
+                <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-sky-50 to-white border border-sky-200/80 flex flex-col sm:flex-row gap-4 items-start">
+                  <div class="w-12 h-12 rounded-2xl bg-navy-800 text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0 shadow-md">
+                    ${t.no}
+                  </div>
+                  <div class="space-y-2 flex-1">
+                    <h3 class="font-bold text-navy-900 text-base sm:text-lg">${t.judul}</h3>
+                    <p class="text-slate-700 text-sm sm:text-base font-medium leading-relaxed">${t.deskripsi}</p>
+                    <div class="pt-2 flex flex-wrap gap-2">
+                      ${t.indikator.map(ind => `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-sky-200 text-xs text-navy-800">
+                          <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                          <span>${ind}</span>
+                        </span>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- MENU 3: MATERI PEMBELAJARAN (12 SUB-MATERI) ---------------- */
+    function selectMateri(id) {
+      appState.activeMateriId = id;
+      saveState();
+      renderCurrentPage();
+    }
+
+    function renderMateriPage() {
+      const active = MATERI_DATA.find(m => m.id === appState.activeMateriId) || MATERI_DATA[0];
+      const idx = MATERI_DATA.findIndex(m => m.id === active.id);
+
+      return `
+        <div class="animate-page space-y-6">
+          <!-- Navigasi Horizontal / Grid 12 Sub-Materi -->
+          <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-800">Pilih Sub-Materi (12 Topik Lengkap)</span>
+              <span class="text-xs text-slate-500">Bab ${active.id} dari 12</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+              ${MATERI_DATA.map(m => `
+                <button onclick="selectMateri(${m.id})" class="p-2.5 rounded-xl text-left text-xs font-semibold transition flex items-center gap-2 cursor-pointer ${
+                  m.id === active.id
+                    ? 'bg-navy-800 text-white shadow-sm'
+                    : 'bg-sky-50/70 hover:bg-sky-100 text-navy-900 border border-sky-100'
+                }">
+                  <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                    m.id === active.id ? 'bg-sky-400 text-navy-950' : 'bg-white text-navy-800'
+                  }">${m.id}</span>
+                  <span class="truncate">${m.judul}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Kartu Konten Utama Sub-Materi Aktif -->
+          <article class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm space-y-6">
+            <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-navy-800 text-xs font-bold">${active.kategori} • Sub-Materi ${active.id}</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">${active.id}. ${active.judul}</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="selectMateri(${Math.max(1, active.id - 1)})" ${idx === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-sky-50 text-xs font-semibold disabled:opacity-40 cursor-pointer">← Bab Prev</button>
+                <button onclick="selectMateri(${Math.min(12, active.id + 1)})" ${idx === 11 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-navy-900 text-xs font-semibold disabled:opacity-40 cursor-pointer">Bab Next →</button>
+              </div>
+            </div>
+
+            <!-- 1. Penjelasan Konsep -->
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-navy-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span>Penjelasan Konsep</span>
+              </h3>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed bg-slate-50/80 p-4 rounded-2xl border border-slate-100">
+                ${active.konsep}
+              </p>
+            </div>
+
+            <!-- 2. Rumus & Keterangan Simbol -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-5 bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-5 flex flex-col justify-center">
+                <span class="text-[11px] uppercase tracking-wider text-sky-300 font-bold mb-2">Rumus Matematis</span>
+                <div class="text-base sm:text-lg font-semibold overflow-x-auto py-2 text-center bg-white/10 rounded-xl px-3">
+                  ${active.rumus}
+                </div>
+              </div>
+              <div class="lg:col-span-7 bg-sky-50/70 border border-sky-200 rounded-2xl p-5">
+                <span class="text-[11px] uppercase tracking-wider text-navy-800 font-bold block mb-2.5">Keterangan Simbol</span>
+                <ul class="space-y-2">
+                  ${active.simbol.map(s => `
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                      <span class="px-2 py-0.5 rounded-md bg-white border border-sky-200 font-bold text-navy-900 shrink-0">${s.sym}</span>
+                      <span class="pt-0.5">${s.desc}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- 3. Ilustrasi / Visualisasi -->
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-navy-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span>Ilustrasi & Visualisasi Konsep</span>
+              </h3>
+              <div class="p-4 rounded-2xl bg-white border border-sky-100">
+                ${active.svg}
+              </div>
+            </div>
+
+            <!-- 4. Contoh Soal & Pembahasan Langkah demi Langkah -->
+            <div class="rounded-2xl border-2 border-navy-800/15 overflow-hidden">
+              <div class="bg-navy-800 text-white px-5 py-3.5 flex items-center gap-2">
+                <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                <h3 class="font-bold text-sm sm:text-base">Contoh Soal & Pembahasan Langkah demi Langkah</h3>
+              </div>
+              <div class="p-5 sm:p-6 bg-sky-50/40 space-y-4">
+                <div class="p-4 rounded-xl bg-white border border-sky-100 text-slate-800 text-sm sm:text-base font-medium">
+                  <strong>Soal:</strong> ${active.contoh}
+                </div>
+                <div class="space-y-2.5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-navy-800">Langkah Penyelesaian:</p>
+                  ${active.langkah.map((step, i) => `
+                    <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                      <span class="w-6 h-6 rounded-full bg-sky-100 text-navy-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                      <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">${step}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    /* ---------------- MENU 4: RANGKUMAN RUMUS ---------------- */
+    function renderRumusPage() {
+      const daftarRumus = [
+        { nama: 'Rentang Nilai Peluang', rumus: '$$0 \\le P(A) \\le 1$$', ket: '$P(A)=0$ mustahil; $P(A)=1$ pasti terjadi.' },
+        { nama: 'Peluang Teoretis Suatu Kejadian', rumus: '$$P(A) = \\frac{n(A)}{n(S)}$$', ket: '$n(A)$ = banyak titik sampel $A$; $n(S)$ = banyak titik sampel ruang sampel.' },
+        { nama: 'Frekuensi Harapan', rumus: '$$F_h(A) = P(A) \\times N$$', ket: '$N$ = banyaknya percobaan yang dilakukan.' },
+        { nama: 'Peluang Komplemen', rumus: '$$P(A^c) = 1 - P(A)$$', ket: '$A^c$ = kejadian bukan $A$ (tidak terjadinya $A$).' },
+        { nama: 'Aturan Penjumlahan (Umum / Tidak Saling Lepas)', rumus: '$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$', ket: 'Digunakan untuk kata hubung "atau" jika $A$ dan $B$ memiliki irisan.' },
+        { nama: 'Kejadian Saling Lepas', rumus: '$$P(A \\cup B) = P(A) + P(B)$$', ket: 'Berlaku jika $A \\cap B = \\emptyset$ (tidak bisa terjadi bersamaan).' },
+        { nama: 'Kejadian Saling Bebas (Independen)', rumus: '$$P(A \\cap B) = P(A) \\times P(B)$$', ket: 'Kejadian $A$ tidak memengaruhi $B$ (misal: dengan pengembalian).' },
+        { nama: 'Kejadian Bersyarat', rumus: '$$P(B|A) = \\frac{P(A \\cap B)}{P(A)}$$', ket: 'Peluang $B$ terjadi dengan syarat $A$ sudah terjadi ($P(A) > 0$).' },
+        { nama: 'Aturan Perkalian (Kejadian Bergantung)', rumus: '$$P(A \\cap B) = P(A) \\times P(B|A)$$', ket: 'Digunakan pada pengambilan berurutan tanpa pengembalian.' }
+      ];
+
+      return `
+        <div class="animate-page space-y-6">
+          <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+            <span class="px-3 py-1 rounded-full bg-sky-400/20 text-sky-300 text-xs font-bold">Lembar Referensi Cepat</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Rangkuman Rumus Peluang SMA Kelas XI</h2>
+            <p class="text-slate-200 text-sm mt-1">Kumpulan seluruh rumus inti probabilitas beserta catatan penggunaannya untuk membantu menyelesaikan soal.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${daftarRumus.map((r, i) => `
+              <div class="bg-white rounded-2xl p-5 border border-sky-100 shadow-xs flex flex-col justify-between hover:border-sky-300 transition">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-sky-600">Rumus #${i + 1}</span>
+                    <span class="w-2 h-2 rounded-full bg-navy-800"></span>
+                  </div>
+                  <h3 class="font-bold text-navy-900 text-base mb-3">${r.nama}</h3>
+                  <div class="bg-sky-50 border border-sky-100 rounded-xl p-3 text-center overflow-x-auto text-navy-950 font-semibold">
+                    ${r.rumus}
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+                  <strong>Catatan:</strong> ${r.ket}
+                </p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- MENU 5: CONTOH SOAL & PEMBAHASAN ---------------- */
+    function setContohFilter(kat) {
+      appState.contohFilter = kat;
+      saveState();
+      renderCurrentPage();
+    }
+
+    function renderContohPage() {
+      const categories = ['Semua', 'Konsep Dasar', 'Hubungan Dua Kejadian', 'Aturan Peluang', 'Sintesis & Perbandingan'];
+      const filtered = appState.contohFilter === 'Semua'
+        ? MATERI_DATA
+        : MATERI_DATA.filter(m => m.kategori === appState.contohFilter);
+
+      return `
+        <div class="animate-page space-y-6">
+          <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-xs space-y-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-navy-800 text-xs font-bold">Bank Contoh Soal</span>
+              <h2 class="text-2xl font-extrabold text-navy-900 mt-2">Kompilasi Contoh Soal & Pembahasan Lengkap</h2>
+              <p class="text-slate-600 text-sm mt-1">Seluruh 12 contoh soal dari setiap bab materi lengkap dengan langkah-langkah penyelesaian sistematis.</p>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${categories.map(cat => `
+                <button onclick="setContohFilter('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                  appState.contohFilter === cat
+                    ? 'bg-navy-800 text-white shadow-xs'
+                    : 'bg-sky-50 text-navy-800 hover:bg-sky-100 border border-sky-200'
+                }">${cat}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            ${filtered.map(item => `
+              <div class="bg-white rounded-2xl border border-sky-100 shadow-xs overflow-hidden">
+                <div class="bg-sky-50 px-5 py-3 border-b border-sky-100 flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-navy-900 text-sm">Contoh Soal #${item.id}: ${item.judul}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-[11px] font-semibold text-navy-800">${item.kategori}</span>
+                </div>
+                <div class="p-5 space-y-4">
+                  <p class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed">${item.contoh}</p>
+                  <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy-800 block">Pembahasan Langkah demi Langkah:</span>
+                    ${item.langkah.map((l, idx) => `
+                      <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                        <span class="font-bold text-sky-600 shrink-0">Langkah ${idx + 1}:</span>
+                        <span>${l}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- MENU 6: SIMULASI PELUANG INTERAKTIF (4 TAB) ---------------- */
+    function setSimTab(tab) {
+      appState.activeSimTab = tab;
+      saveState();
+      renderCurrentPage();
+    }
+
+    function renderSimulasiPage() {
+      const tabs = [
+        { id: 'dadu', label: 'A. Simulasi Dadu' },
+        { id: 'koin', label: 'B. Simulasi Koin' },
+        { id: 'bola', label: 'C. Pengambilan Bola' },
+        { id: 'venn', label: 'D. Diagram Venn' }
+      ];
+
+      let contentHtml = '';
+      if (appState.activeSimTab === 'dadu') contentHtml = renderSimDadu();
+      else if (appState.activeSimTab === 'koin') contentHtml = renderSimKoin();
+      else if (appState.activeSimTab === 'bola') contentHtml = renderSimBola();
+      else if (appState.activeSimTab === 'venn') contentHtml = renderSimVenn();
+
+      return `
+        <div class="animate-page space-y-6">
+          <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-xs">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+              ${tabs.map(t => `
+                <button onclick="setSimTab('${t.id}')" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  appState.activeSimTab === t.id
+                    ? 'bg-gradient-to-r from-navy-900 to-navy-800 text-white shadow-md'
+                    : 'bg-sky-50 hover:bg-sky-100 text-navy-900 border border-sky-100'
+                }">${t.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${contentHtml}
+        </div>
+      `;
+    }
+
+    // --- A. SIMULASI DADU ---
+    function getDiceSVG(val, rolling = false) {
+      const dotsMap = {
+        1: [[50, 50]],
+        2: [[28, 28], [72, 72]],
+        3: [[28, 28], [50, 50], [72, 72]],
+        4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+        5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
+        6: [[28, 25], [72, 25], [28, 50], [72, 50], [28, 75], [72, 75]]
+      };
+      const dots = dotsMap[val] || dotsMap[1];
+      return `
+        <svg viewBox="0 0 100 100" class="w-28 h-28 mx-auto drop-shadow-lg ${rolling ? 'dice-rolling' : ''}">
+          <rect x="6" y="6" width="88" height="88" rx="20" fill="#ffffff" stroke="#1e3a8a" stroke-width="5"/>
+          ${dots.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="8.5" fill="${val === 1 || val === 6 ? '#dc2626' : '#0f172a'}"/>`).join('')}
+        </svg>
+      `;
+    }
+
+    function rollDice(times = 1) {
+      for (let i = 0; i < times; i++) {
+        const val = Math.floor(Math.random() * 6) + 1;
+        simState.dadu.lastValue = val;
+        simState.dadu.counts[val - 1]++;
+        simState.dadu.history.unshift(val);
+        if (simState.dadu.history.length > 30) simState.dadu.history.pop();
+      }
+      renderCurrentPage();
+      const svgEl = document.querySelector('#sim-dice-box svg');
+      if (svgEl) {
+        svgEl.classList.remove('dice-rolling');
+        void svgEl.offsetWidth;
+        svgEl.classList.add('dice-rolling');
+      }
+    }
+
+    function resetDice() {
+      simState.dadu = { lastValue: 1, history: [], counts: [0, 0, 0, 0, 0, 0] };
+      renderCurrentPage();
+      showToast('Data simulasi dadu telah direset.', 'info');
+    }
+
+    function renderSimDadu() {
+      const total = simState.dadu.counts.reduce((a, b) => a + b, 0);
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-sky-100 shadow-xs flex flex-col items-center justify-between text-center space-y-5">
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Pelemparan Dadu Virtual</h3>
+              <p class="text-xs text-slate-500 mt-1">Bandingkan frekuensi relatif eksperimen dengan peluang teoretis $P = \\frac{1}{6} \\approx 16{,}67\\%$</p>
+            </div>
+
+            <div id="sim-dice-box" class="py-3">
+              ${getDiceSVG(simState.dadu.lastValue)}
+              <p class="mt-3 text-sm font-bold text-navy-900">
+                ${total === 0 ? 'Klik tombol untuk melempar dadu' : `Angka Muncul: <span class="text-xl text-sky-600">${simState.dadu.lastValue}</span>`}
+              </p>
+            </div>
+
+            <div class="w-full space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="rollDice(1)" class="py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold transition cursor-pointer">Lempar 1x</button>
+                <button onclick="rollDice(10)" class="py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition cursor-pointer">Lempar 10x</button>
+                <button onclick="rollDice(50)" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer">Lempar 50x</button>
+              </div>
+              <button onclick="resetDice()" class="w-full py-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-xs font-semibold text-slate-600 transition cursor-pointer">Reset Percobaan</button>
+            </div>
+
+            <!-- Riwayat 30 Lemparan Terakhir -->
+            <div class="w-full text-left bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+              <span class="text-[11px] font-bold uppercase text-slate-500 block mb-2">Riwayat Terakhir (${total} total lemparan):</span>
+              <div class="flex flex-wrap gap-1.5 min-h-[28px]">
+                ${simState.dadu.history.length === 0
+                  ? '<span class="text-xs text-slate-400 italic">Belum ada pelemparan...</span>'
+                  : simState.dadu.history.map((v, i) => `<span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center ${i === 0 ? 'bg-navy-800 text-white' : 'bg-white border border-sky-200 text-navy-900'}">${v}</span>`).join('')
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Frekuensi Relatif vs Peluang Teoretis -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-sky-100 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-navy-900 text-base sm:text-lg">Analisis Frekuensi Relatif vs Teoretis</h3>
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-navy-800 text-xs font-bold">Total N = ${total}</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-navy-900 text-white">
+                    <th class="p-3 rounded-tl-xl">Mata Dadu</th>
+                    <th class="p-3">Frekuensi ($f$)</th>
+                    <th class="p-3">Frekuensi Relatif ($f/N$)</th>
+                    <th class="p-3">Peluang Teoretis</th>
+                    <th class="p-3 rounded-tr-xl">Visualisasi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${[1, 2, 3, 4, 5, 6].map(num => {
+                    const count = simState.dadu.counts[num - 1];
+                    const relPct = total > 0 ? ((count / total) * 100).toFixed(1) : '0.0';
+                    return `
+                      <tr class="hover:bg-sky-50/50">
+                        <td class="p-3 font-bold text-navy-900">Sisi ${num}</td>
+                        <td class="p-3 font-semibold">${count}</td>
+                        <td class="p-3 font-bold text-sky-700">${total > 0 ? `${count}/${total} (${relPct}%)` : '0%'}</td>
+                        <td class="p-3 text-slate-600">$\\frac{1}{6}$ (16,7%)</td>
+                        <td class="p-3 w-32">
+                          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: ${Math.min(100, parseFloat(relPct) * 2.5)}%"></div>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-slate-700 leading-relaxed">
+              <strong>Hukum Bilangan Besar (Law of Large Numbers):</strong> Coba tekan tombol <strong>"Lempar 50x"</strong> beberapa kali! Perhatikan bahwa semakin besar jumlah percobaan ($N$), nilai <em>frekuensi relatif</em> setiap mata dadu akan semakin mendekati peluang teoretisnya yaitu $\\frac{1}{6} \\approx 16{,}7\\%$.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- B. SIMULASI KOIN ---
+    function tossCoin(times = 1) {
+      for (let i = 0; i < times; i++) {
+        // Koin tunggal
+        const c1 = Math.random() < 0.5 ? 'A' : 'G';
+        simState.koin.lastSingle = c1;
+        simState.koin.singleCounts[c1]++;
+
+        // Koin ganda (demonstrasi saling bebas)
+        const d1 = Math.random() < 0.5 ? 'A' : 'G';
+        const d2 = Math.random() < 0.5 ? 'A' : 'G';
+        const pair = d1 + d2;
+        simState.koin.doubleCounts[pair]++;
+        simState.koin.doubleHistory.unshift(pair);
+        if (simState.koin.doubleHistory.length > 20) simState.koin.doubleHistory.pop();
+      }
+      renderCurrentPage();
+      const coinEl = document.getElementById('sim-coin-visual');
+      if (coinEl) {
+        coinEl.classList.remove('coin-flipping');
+        void coinEl.offsetWidth;
+        coinEl.classList.add('coin-flipping');
+      }
+    }
+
+    function resetCoin() {
+      simState.koin = {
+        lastSingle: 'A',
+        singleCounts: { A: 0, G: 0 },
+        doubleHistory: [],
+        doubleCounts: { AA: 0, AG: 0, GA: 0, GG: 0 }
+      };
+      renderCurrentPage();
+      showToast('Data simulasi koin telah direset.', 'info');
+    }
+
+    function renderSimKoin() {
+      const total1 = simState.koin.singleCounts.A + simState.koin.singleCounts.G;
+      const pctA = total1 > 0 ? ((simState.koin.singleCounts.A / total1) * 100).toFixed(1) : '0.0';
+      const pctG = total1 > 0 ? ((simState.koin.singleCounts.G / total1) * 100).toFixed(1) : '0.0';
+      const isAngka = simState.koin.lastSingle === 'A';
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Kiri: Pelemparan 1 Koin -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-sky-100 shadow-xs flex flex-col items-center justify-between text-center space-y-5">
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Simulasi Koin Virtual</h3>
+              <p class="text-xs text-slate-500 mt-1">Peluang teoretis Angka $P(A) = \\frac{1}{2}$ dan Gambar $P(G) = \\frac{1}{2}$</p>
+            </div>
+
+            <div id="sim-coin-visual" class="w-28 h-28 rounded-full flex flex-col items-center justify-center shadow-xl border-4 transition-colors ${
+              isAngka ? 'bg-gradient-to-br from-amber-300 to-amber-500 border-amber-200 text-amber-950' : 'bg-gradient-to-br from-sky-400 to-blue-600 border-sky-200 text-white'
+            }">
+              <span class="font-display font-extrabold text-3xl">${simState.koin.lastSingle}</span>
+              <span class="text-[11px] font-bold uppercase">${isAngka ? 'Angka' : 'Gambar'}</span>
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                <span class="text-xs font-bold text-amber-800 block">Sisi Angka (A)</span>
+                <span class="text-lg font-extrabold text-navy-900">${simState.koin.singleCounts.A}</span>
+                <span class="text-xs text-slate-600 block">(${pctA}%)</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+                <span class="text-xs font-bold text-sky-800 block">Sisi Gambar (G)</span>
+                <span class="text-lg font-extrabold text-navy-900">${simState.koin.singleCounts.G}</span>
+                <span class="text-xs text-slate-600 block">(${pctG}%)</span>
+              </div>
+            </div>
+
+            <div class="w-full space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="tossCoin(1)" class="py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold transition cursor-pointer">Lempar 1x</button>
+                <button onclick="tossCoin(10)" class="py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition cursor-pointer">Lempar 10x</button>
+                <button onclick="tossCoin(50)" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer">Lempar 50x</button>
+              </div>
+              <button onclick="resetCoin()" class="w-full py-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-xs font-semibold text-slate-600 transition cursor-pointer">Reset Simulasi Koin</button>
+            </div>
+          </div>
+
+          <!-- Kanan: Demonstrasi Kejadian Saling Bebas (2 Koin) -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-sky-100 shadow-xs space-y-4">
+            <h3 class="font-bold text-navy-900 text-base sm:text-lg">Demonstrasi Kejadian Saling Bebas (2 Koin)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Setiap kali tombol lempar ditekan, sistem juga melempar <strong>2 koin sekaligus</strong>. Karena hasil Koin 1 tidak memengaruhi hasil Koin 2, kedua kejadian bersifat <strong>saling bebas</strong>:
+              $$P(A \\cap G) = P(A) \\times P(G) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4} = 25\\%$$
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${['AA', 'AG', 'GA', 'GG'].map(pair => {
+                const cnt = simState.koin.doubleCounts[pair];
+                const pct = total1 > 0 ? ((cnt / total1) * 100).toFixed(1) : '0.0';
+                return `
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-navy-800 text-white text-xs font-bold mb-1">(${pair[0]}, ${pair[1]})</span>
+                    <div class="text-xl font-extrabold text-navy-900">${cnt}x</div>
+                    <div class="text-[11px] text-sky-700 font-semibold">${pct}% (Teori: 25%)</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="bg-sky-50/80 p-4 rounded-2xl border border-sky-200">
+              <span class="text-xs font-bold text-navy-900 block mb-1.5">Riwayat 20 Lemparan 2 Koin Terakhir:</span>
+              <div class="flex flex-wrap gap-1.5 min-h-[26px]">
+                ${simState.koin.doubleHistory.length === 0
+                  ? '<span class="text-xs text-slate-400 italic">Belum ada data...</span>'
+                  : simState.koin.doubleHistory.map(p => `<span class="px-2 py-0.5 rounded-md bg-white border border-sky-200 text-xs font-bold text-navy-800">${p}</span>`).join('')
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- C. SIMULASI PENGAMBILAN BOLA ---
+    function updateBallConfig() {
+      const r = Math.max(1, Math.min(15, parseInt(document.getElementById('input-ball-red').value) || 5));
+      const w = Math.max(1, Math.min(15, parseInt(document.getElementById('input-ball-white').value) || 5));
+      const mode = document.getElementById('select-ball-mode').value;
+      simState.bola = {
+        initRed: r,
+        initWhite: w,
+        currRed: r,
+        currWhite: w,
+        mode: mode,
+        history: []
+      };
+      renderCurrentPage();
+      showToast('Konfigurasi kotak bola diperbarui.', 'info');
+    }
+
+    function drawBall() {
+      const total = simState.bola.currRed + simState.bola.currWhite;
+      if (total <= 0) {
+        showToast('Kotak sudah kosong! Klik "Isi Ulang Kotak" untuk mengulang.', 'error');
+        return;
+      }
+      const rand = Math.random() * total;
+      const picked = rand < simState.bola.currRed ? 'Merah' : 'Putih';
+
+      // Hitung peluang saat bola ini diambil
+      const probAtPick = picked === 'Merah'
+        ? `${simState.bola.currRed}/${total}`
+        : `${simState.bola.currWhite}/${total}`;
+
+      if (simState.bola.mode === 'tanpa') {
+        if (picked === 'Merah') simState.bola.currRed--;
+        else simState.bola.currWhite--;
+      }
+
+      simState.bola.history.push({
+        step: simState.bola.history.length + 1,
+        color: picked,
+        prob: probAtPick,
+        remRed: simState.bola.currRed,
+        remWhite: simState.bola.currWhite
+      });
+      renderCurrentPage();
+    }
+
+    function resetBallBox() {
+      simState.bola.currRed = simState.bola.initRed;
+      simState.bola.currWhite = simState.bola.initWhite;
+      simState.bola.history = [];
+      renderCurrentPage();
+      showToast('Kotak bola telah diisi ulang ke kondisi awal.', 'info');
+    }
+
+    function renderSimBola() {
+      const { initRed, initWhite, currRed, currWhite, mode, history } = simState.bola;
+      const totalCurr = currRed + currWhite;
+      const pRedNext = totalCurr > 0 ? `${currRed}/${totalCurr} (${((currRed / totalCurr) * 100).toFixed(1)}%)` : '0 (Kotak Kosong)';
+      const pWhiteNext = totalCurr > 0 ? `${currWhite}/${totalCurr} (${((currWhite / totalCurr) * 100).toFixed(1)}%)` : '0 (Kotak Kosong)';
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Panel Kontrol & Kotak Bola -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-sky-100 shadow-xs space-y-5">
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Simulasi Pengambilan Bola</h3>
+              <p class="text-xs text-slate-500">Amati perubahan peluang pengambilan berikutnya pada mode dengan/tanpa pengembalian.</p>
+            </div>
+
+            <!-- Pengaturan Jumlah & Mode -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-sky-50 p-4 rounded-2xl border border-sky-100">
+              <div>
+                <label class="text-[11px] font-bold text-rose-700 block mb-1">Bola Merah (1-15)</label>
+                <input id="input-ball-red" type="number" min="1" max="15" value="${initRed}" onchange="updateBallConfig()" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-sm font-bold text-navy-900"/>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Bola Putih (1-15)</label>
+                <input id="input-ball-white" type="number" min="1" max="15" value="${initWhite}" onchange="updateBallConfig()" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-sm font-bold text-navy-900"/>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label class="text-[11px] font-bold text-navy-800 block mb-1">Mode Pengambilan</label>
+                <select id="select-ball-mode" onchange="updateBallConfig()" class="w-full px-2.5 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold text-navy-900">
+                  <option value="dengan" ${mode === 'dengan' ? 'selected' : ''}>Dengan Pengembalian</option>
+                  <option value="tanpa" ${mode === 'tanpa' ? 'selected' : ''}>Tanpa Pengembalian</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Visual Kotak Berisi Bola -->
+            <div class="p-5 rounded-2xl bg-gradient-to-b from-navy-900 to-navy-800 border-2 border-sky-400/40 min-h-[140px] flex flex-col justify-between">
+              <div class="flex items-center justify-between text-xs text-sky-200 mb-3">
+                <span>Isi Kotak Saat Ini: <strong>${totalCurr} Bola</strong></span>
+                <span class="px-2 py-0.5 rounded-md bg-white/10">${mode === 'dengan' ? 'Kejadian Saling Bebas' : 'Kejadian Bersyarat'}</span>
+              </div>
+              <div class="flex flex-wrap gap-2.5 justify-center py-2">
+                ${Array.from({ length: currRed }).map(() => `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 border-2 border-rose-200 shadow-md inline-block" title="Bola Merah"></span>`).join('')}
+                ${Array.from({ length: currWhite }).map(() => `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-white to-slate-200 border-2 border-sky-200 shadow-md inline-block" title="Bola Putih"></span>`).join('')}
+                ${totalCurr === 0 ? '<span class="text-sky-300 text-xs italic py-4">Semua bola telah terambil!</span>' : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="drawBall()" ${totalCurr === 0 ? 'disabled' : ''} class="py-3 px-4 rounded-xl bg-navy-800 hover:bg-navy-900 disabled:opacity-40 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer">
+                Ambil 1 Bola Acak
+              </button>
+              <button onclick="resetBallBox()" class="py-3 px-4 rounded-xl border border-slate-300 hover:bg-sky-50 text-navy-900 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                Isi Ulang Kotak
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel Analisis Peluang Real-Time & Riwayat -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-sky-100 shadow-xs space-y-4">
+            <h3 class="font-bold text-navy-900 text-base sm:text-lg">Peluang Pengambilan Berikutnya</h3>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                <span class="text-xs font-bold text-rose-800 block">P(Merah Berikutnya)</span>
+                <span class="text-base sm:text-lg font-extrabold text-rose-950 mt-1 block">${pRedNext}</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold text-slate-700 block">P(Putih Berikutnya)</span>
+                <span class="text-base sm:text-lg font-extrabold text-navy-900 mt-1 block">${pWhiteNext}</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-slate-700 leading-relaxed">
+              ${mode === 'dengan'
+                ? '<strong>Mode Dengan Pengembalian (Kejadian Saling Bebas):</strong> Bola yang terambil dikembalikan ke kotak sehingga $n(S)$ selalu tetap (' + (initRed + initWhite) + '). Peluang setiap pengambilan tidak berubah!'
+                : '<strong>Mode Tanpa Pengembalian (Kejadian Bersyarat):</strong> Bola yang terambil tidak dikembalikan sehingga $n(S)$ berkurang $1$ setiap pengambilan. Peluang pengambilan berikutnya bergantung pada warna bola yang terambil sebelumnya!'
+              }
+            </div>
+
+            <!-- Riwayat Pengambilan -->
+            <div>
+              <span class="text-xs font-bold uppercase text-slate-500 block mb-2">Riwayat Pengambilan (${history.length} kali):</span>
+              <div class="max-h-48 overflow-y-auto space-y-1.5 pr-1">
+                ${history.length === 0
+                  ? '<p class="text-xs text-slate-400 italic py-4 text-center bg-slate-50 rounded-xl">Belum ada bola yang diambil.</p>'
+                  : history.slice().reverse().map(h => `
+                    <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold text-navy-800">#${h.step}</span>
+                        <span class="w-3 h-3 rounded-full ${h.color === 'Merah' ? 'bg-rose-500' : 'bg-white border border-slate-400'}"></span>
+                        <span class="font-semibold">Terambil ${h.color}</span>
+                      </div>
+                      <span class="text-slate-600">Peluang saat ambil: <strong>${h.prob}</strong></span>
+                    </div>
+                  `).join('')
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- D. DIAGRAM VENN INTERAKTIF ---
+    function updateVennState() {
+      const nS = parseInt(document.getElementById('venn-ns').value) || 20;
+      let nA = parseInt(document.getElementById('venn-na').value) || 8;
+      let nB = parseInt(document.getElementById('venn-nb').value) || 7;
+      const exclusive = document.getElementById('venn-exclusive').checked;
+      let nInter = exclusive ? 0 : (parseInt(document.getElementById('venn-ninter').value) || 0);
+
+      // Validasi batas logis himpunan
+      const maxInter = Math.min(nA, nB);
+      if (nInter > maxInter) nInter = maxInter;
+      if (nA + nB - nInter > nS) {
+        nInter = Math.max(0, nA + nB - nS);
+      }
+
+      simState.venn = { nS, nA, nB, nInter, isMutuallyExclusive: exclusive };
+      renderCurrentPage();
+    }
+
+    function renderSimVenn() {
+      const { nS, nA, nB, nInter, isMutuallyExclusive } = simState.venn;
+      const onlyA = Math.max(0, nA - nInter);
+      const onlyB = Math.max(0, nB - nInter);
+      const nUnion = nA + nB - nInter;
+      const outside = Math.max(0, nS - nUnion);
+
+      const pA = (nA / nS).toFixed(3);
+      const pB = (nB / nS).toFixed(3);
+      const pInter = (nInter / nS).toFixed(3);
+      const pUnion = (nUnion / nS).toFixed(3);
+
+      // Posisi lingkaran SVG: terpisah jika saling lepas, beririsan jika tidak saling lepas
+      const cxA = isMutuallyExclusive || nInter === 0 ? 135 : 165;
+      const cxB = isMutuallyExclusive || nInter === 0 ? 285 : 255;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Kiri: Kontrol Himpunan -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-sky-100 shadow-xs space-y-4">
+            <h3 class="font-bold text-navy-900 text-lg">Pengaturan Diagram Venn</h3>
+
+            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-sky-50 border border-sky-200 cursor-pointer">
+              <div>
+                <span class="text-xs font-bold text-navy-900 block">Mode Kejadian Saling Lepas</span>
+                <span class="text-[11px] text-slate-600">Jika aktif, irisan $n(A \\cap B) = 0$</span>
+              </div>
+              <input id="venn-exclusive" type="checkbox" ${isMutuallyExclusive ? 'checked' : ''} onchange="updateVennState()" class="w-5 h-5 accent-navy-800 rounded"/>
+            </label>
+
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Ruang Sampel $n(S)$</span>
+                  <span class="text-navy-800">${nS}</span>
+                </div>
+                <input id="venn-ns" type="range" min="10" max="50" value="${nS}" oninput="updateVennState()" class="w-full accent-navy-800"/>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Banyak Anggota $n(A)$</span>
+                  <span class="text-sky-700">${nA}</span>
+                </div>
+                <input id="venn-na" type="range" min="1" max="${Math.floor(nS * 0.7)}" value="${nA}" oninput="updateVennState()" class="w-full accent-sky-600"/>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Banyak Anggota $n(B)$</span>
+                  <span class="text-blue-700">${nB}</span>
+                </div>
+                <input id="venn-nb" type="range" min="1" max="${Math.floor(nS * 0.7)}" value="${nB}" oninput="updateVennState()" class="w-full accent-blue-600"/>
+              </div>
+
+              <div class="${isMutuallyExclusive ? 'opacity-40 pointer-events-none' : ''}">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Irisan $n(A \\cap B)$</span>
+                  <span class="text-rose-600">${nInter}</span>
+                </div>
+                <input id="venn-ninter" type="range" min="0" max="${Math.min(nA, nB)}" value="${nInter}" oninput="updateVennState()" class="w-full accent-rose-600"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan: Visualisasi SVG & Perhitungan Otomatis -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-sky-100 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-navy-900 text-base sm:text-lg">Visualisasi & Perhitungan Peluang Gabungan</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${nInter === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${nInter === 0 ? 'Saling Lepas' : 'Tidak Saling Lepas'}
+              </span>
+            </div>
+
+            <!-- SVG Diagram Venn Dinamis -->
+            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+              <svg viewBox="0 0 420 210" class="w-full max-w-lg mx-auto">
+                <rect x="10" y="10" width="400" height="190" rx="16" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
+                <text x="26" y="34" font-size="13" font-weight="bold" fill="#1e3a8a">S (Total = ${nS})</text>
+                <text x="392" y="34" text-anchor="end" font-size="12" fill="#64748b">Luar = ${outside}</text>
+
+                <!-- Lingkaran A -->
+                <circle cx="${cxA}" cy="112" r="64" fill="#38bdf8" fill-opacity="0.38" stroke="#0284c7" stroke-width="2.5"/>
+                <text x="${cxA - 28}" y="70" font-size="14" font-weight="bold" fill="#0369a1">A</text>
+                <text x="${nInter === 0 ? cxA : cxA - 22}" y="117" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">${onlyA}</text>
+
+                <!-- Lingkaran B -->
+                <circle cx="${cxB}" cy="112" r="64" fill="#2563eb" fill-opacity="0.32" stroke="#1e3a8a" stroke-width="2.5"/>
+                <text x="${cxB + 28}" y="70" font-size="14" font-weight="bold" fill="#1e3a8a">B</text>
+                <text x="${nInter === 0 ? cxB : cxB + 22}" y="117" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">${onlyB}</text>
+
+                <!-- Label Irisan jika beririsan -->
+                ${nInter > 0 ? `<text x="210" y="117" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">${nInter}</text>` : ''}
+              </svg>
+            </div>
+
+            <!-- Output Rumus Otomatis -->
+            <div class="p-4 rounded-2xl bg-navy-900 text-white space-y-2 text-xs sm:text-sm">
+              <div class="grid grid-cols-3 gap-2 text-center pb-2 border-b border-white/15">
+                <div><span class="text-sky-300 block text-[11px]">$P(A)$</span><strong>$\\frac{${nA}}{${nS}} = ${pA}$</strong></div>
+                <div><span class="text-sky-300 block text-[11px]">$P(B)$</span><strong>$\\frac{${nB}}{${nS}} = ${pB}$</strong></div>
+                <div><span class="text-amber-300 block text-[11px]">$P(A \\cap B)$</span><strong>$\\frac{${nInter}}{${nS}} = ${pInter}$</strong></div>
+              </div>
+              <div class="pt-1 text-center">
+                <span class="text-sky-300 text-xs block mb-1">Perhitungan Peluang Gabungan $P(A \\cup B)$:</span>
+                <div class="text-sm sm:text-base font-bold text-amber-300">
+                  $$P(A \\cup B) = \\frac{${nA}}{${nS}} + \\frac{${nB}}{${nS}} - \\frac{${nInter}}{${nS}} = \\frac{${nUnion}}{${nS}} \\approx ${pUnion}$$
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- MENU 7: LATIHAN SOAL (10 PG + 7 ESSAY) ---------------- */
+    function selectPgOption(qId, optIdx) {
+      if (appState.pgAnswers[qId] !== undefined) return; // Kunci setelah dijawab
+      appState.pgAnswers[qId] = optIdx;
+      saveState();
+      renderCurrentPage();
+      const q = PG_QUESTIONS.find(item => item.id === qId);
+      if (q && q.kunci === optIdx) {
+        showToast('Jawaban Benar! +10 poin ditambahkan.', 'success');
+      } else {
+        showToast('Jawaban kurang tepat. Perhatikan pembahasannya.', 'error');
+      }
+    }
+
+    function submitEssayAnswer(qId) {
+      const textarea = document.getElementById(`essay-input-${qId}`);
+      if (!textarea) return;
+      const text = textarea.value.trim();
+      if (text.length < 5) {
+        showToast('Tuliskan langkah penyelesaian dan jawabanmu terlebih dahulu!', 'error');
+        return;
+      }
+
+      const q = ESSAY_QUESTIONS.find(item => item.id === qId);
+      const lower = text.toLowerCase();
+      let matched = 0;
+      q.keywords.forEach(kw => {
+        if (lower.includes(kw.toLowerCase())) matched++;
+      });
+
+      // Penilaian otomatis berbasis kelengkapan kata kunci & panjang langkah (skala 0-100 per soal)
+      const kwRatio = matched / q.keywords.length;
+      const lengthBonus = text.length > 45 ? 15 : 5;
+      const autoScore = Math.min(100, Math.max(20, Math.round(kwRatio * 85 + lengthBonus)));
+
+      appState.essayAnswers[qId] = {
+        text,
+        submitted: true,
+        autoScore,
+        teacherScore: null
+      };
+      saveState();
+      renderCurrentPage();
+      showToast(`Jawaban Essay #${qId} terkirim! Skor otomatis: ${autoScore}/100`, 'success');
+    }
+
+    function updateTeacherEssayScore(qId, val) {
+      if (!appState.essayAnswers[qId]) return;
+      const num = Math.max(0, Math.min(100, parseInt(val) || 0));
+      appState.essayAnswers[qId].teacherScore = num;
+      saveState();
+      renderCurrentPage();
+      showToast(`Skor penilaian guru untuk Essay #${qId} disimpan (${num}/100).`, 'info');
+    }
+
+    function resetLatihan() {
+      appState.pgAnswers = {};
+      appState.essayAnswers = {};
+      saveState();
+      renderCurrentPage();
+      showToast('Seluruh jawaban Pilihan Ganda dan Essay telah direset.', 'info');
+    }
+
+    function getScoresSummary() {
+      // Skor PG: 10 poin per soal benar (max 100)
+      let pgCorrect = 0;
+      PG_QUESTIONS.forEach(q => {
+        if (appState.pgAnswers[q.id] === q.kunci) pgCorrect++;
+      });
+      const pgScore = pgCorrect * 10;
+
+      // Skor Essay: rata-rata dari 7 soal (masing-masing 0-100)
+      let essayTotal = 0;
+      let essaySubmittedCount = 0;
+      ESSAY_QUESTIONS.forEach(q => {
+        const ans = appState.essayAnswers[q.id];
+        if (ans && ans.submitted) {
+          essaySubmittedCount++;
+          const finalItemScore = ans.teacherScore !== null && ans.teacherScore !== undefined ? ans.teacherScore : ans.autoScore;
+          essayTotal += finalItemScore;
+        }
+      });
+      const essayScore = Math.round(essayTotal / ESSAY_QUESTIONS.length);
+      const finalScore = Number(((pgScore + essayScore) / 2).toFixed(1));
+
+      return {
+        pgCorrect,
+        pgAnswered: Object.keys(appState.pgAnswers).length,
+        pgScore,
+        essaySubmittedCount,
+        essayScore,
+        finalScore
+      };
+    }
+
+    function renderLatihanPage() {
+      const scores = getScoresSummary();
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      return `
+        <div class="animate-page space-y-8">
+          <!-- Header Ringkasan Skor Latihan -->
+          <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-sky-400/20 text-sky-300 text-xs font-bold">Asesmen Formatif</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Latihan Soal Peluang (PG & Essay)</h2>
+              <p class="text-slate-200 text-xs sm:text-sm mt-1">Kerjakan 10 soal Pilihan Ganda (10 poin/soal) dan 7 soal Essay dengan langkah penyelesaian.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="bg-white/10 border border-white/15 px-4 py-2.5 rounded-2xl text-center">
+                <span class="text-[11px] text-sky-300 block">Skor PG</span>
+                <span class="text-lg font-extrabold">${scores.pgScore}/100</span>
+              </div>
+              <div class="bg-white/10 border border-white/15 px-4 py-2.5 rounded-2xl text-center">
+                <span class="text-[11px] text-sky-300 block">Skor Essay</span>
+                <span class="text-lg font-extrabold">${scores.essayScore}/100</span>
+              </div>
+              <button onclick="resetLatihan()" class="px-4 py-3 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-100 text-xs font-bold transition cursor-pointer">
+                Ulangi Latihan
+              </button>
+            </div>
+          </div>
+
+          <!-- BAGIAN A: 10 SOAL PILIHAN GANDA -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-navy-900">Bagian A: Pilihan Ganda (10 Soal)</h3>
+              <span class="text-xs font-bold text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Terjawab: ${scores.pgAnswered}/10</span>
+            </div>
+
+            <div class="space-y-4">
+              ${PG_QUESTIONS.map(q => {
+                const userAns = appState.pgAnswers[q.id];
+                const isAnswered = userAns !== undefined;
+                const isCorrect = userAns === q.kunci;
+
+                return `
+                  <div class="bg-white rounded-2xl p-5 sm:p-6 border border-sky-100 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-3 py-1 rounded-lg bg-navy-800 text-white text-xs font-bold">Soal PG #${q.id}</span>
+                      <span class="text-xs font-semibold text-slate-500">${q.topik}</span>
+                    </div>
+
+                    <p class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed">${q.soal}</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${q.opsi.map((opt, idx) => {
+                        let btnClass = 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-800';
+                        if (isAnswered) {
+                          if (idx === q.kunci) {
+                            btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold ring-2 ring-emerald-200';
+                          } else if (idx === userAns && !isCorrect) {
+                            btnClass = 'bg-rose-50 border-rose-500 text-rose-950 font-bold ring-2 ring-rose-200';
+                          } else {
+                            btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                          }
+                        }
+
+                        return `
+                          <button onclick="selectPgOption(${q.id}, ${idx})" ${isAnswered ? 'disabled' : ''} class="p-3.5 rounded-xl border text-left text-xs sm:text-sm transition flex items-center gap-3 ${!isAnswered ? 'cursor-pointer' : 'cursor-default'} ${btnClass}">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${
+                              isAnswered && idx === q.kunci ? 'bg-emerald-600 text-white' :
+                              isAnswered && idx === userAns ? 'bg-rose-600 text-white' :
+                              'bg-white border border-slate-300 text-navy-900'
+                            }">${letters[idx]}</span>
+                            <span>${opt}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${isAnswered ? `
+                      <div class="p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50/80 border-emerald-200' : 'bg-rose-50/80 border-rose-200'} space-y-1.5 animate-page">
+                        <div class="flex items-center justify-between">
+                          <span class="text-xs font-extrabold uppercase ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                            ${isCorrect ? '✓ Jawaban Kamu Benar! (+10 Poin)' : `✕ Jawaban Kamu Salah (Kunci: ${letters[q.kunci]})`}
+                          </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>Pembahasan:</strong> ${q.pembahasan}</p>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- BAGIAN B: 7 SOAL ESSAY -->
+          <section class="space-y-4 pt-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-navy-900">Bagian B: Soal Essay / Uraian (7 Soal)</h3>
+              <span class="text-xs font-bold text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Terkirim: ${scores.essaySubmittedCount}/7</span>
+            </div>
+
+            <div class="space-y-5">
+              ${ESSAY_QUESTIONS.map(q => {
+                const ans = appState.essayAnswers[q.id] || { text: '', submitted: false, autoScore: 0, teacherScore: null };
+                const activeScore = ans.teacherScore !== null && ans.teacherScore !== undefined ? ans.teacherScore : ans.autoScore;
+
+                return `
+                  <div class="bg-white rounded-2xl p-5 sm:p-6 border border-sky-100 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">Soal Essay #${q.id}</span>
+                      <span class="text-xs font-semibold text-slate-500">${q.topik}</span>
+                    </div>
+
+                    <p class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed">${q.soal}</p>
+
+                    <div class="space-y-2">
+                      <label class="text-xs font-bold text-navy-800 block">Tuliskan Langkah Penyelesaian & Jawaban Akhir:</label>
+                      <textarea id="essay-input-${q.id}" rows="4" placeholder="Contoh: Diketahui n(S) = ..., langkah 1 ..., jadi peluangnya adalah ..." class="w-full p-3.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-sky-200 outline-none text-xs sm:text-sm text-slate-800">${ans.text}</textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                      <button onclick="submitEssayAnswer(${q.id})" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        ${ans.submitted ? 'Perbarui & Nilai Ulang' : 'Kirim & Nilai Jawaban'}
+                      </button>
+                      ${ans.submitted ? `<span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Skor Soal Ini: ${activeScore}/100</span>` : ''}
+                    </div>
+
+                    ${ans.submitted ? `
+                      <div class="p-4 sm:p-5 rounded-2xl bg-sky-50 border border-sky-200 space-y-3 animate-page">
+                        <div>
+                          <span class="text-xs font-extrabold uppercase text-navy-900 block mb-1">Pembahasan & Kunci Penyelesaian:</span>
+                          <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">${q.pembahasan}</p>
+                        </div>
+
+                        <div class="pt-2 border-t border-sky-200/80 text-xs text-slate-600">
+                          <strong>Kriteria / Rubrik Penilaian:</strong> ${q.rubrik}
+                        </div>
+
+                        <!-- Opsi Penilaian Guru (Override Skor Manual) -->
+                        <div class="pt-2 border-t border-sky-200/80 flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-xl">
+                          <div>
+                            <span class="text-xs font-bold text-navy-900 block">Opsi Penilaian Guru (Skor 0–100)</span>
+                            <span class="text-[11px] text-slate-500">Skor otomatis sistem: ${ans.autoScore}. Guru dapat menyesuaikan nilai secara manual.</span>
+                          </div>
+                          <div class="flex items-center gap-2">
+                            <input type="number" min="0" max="100" value="${activeScore}" onchange="updateTeacherEssayScore(${q.id}, this.value)" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-navy-900 text-center"/>
+                            <span class="text-xs font-semibold text-slate-500">/ 100</span>
+                          </div>
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <div class="flex justify-end">
+            <button onclick="navigateTo('evaluasi')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-800 text-white font-bold text-sm shadow-lg hover:opacity-95 transition cursor-pointer">
+              Lihat Hasil Evaluasi Akhir →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- MENU 8: EVALUASI HASIL BELAJAR ---------------- */
+    function renderEvaluasiPage() {
+      const s = getScoresSummary();
+      const val = s.finalScore;
+
+      let kategori = 'Perlu Belajar Kembali';
+      let badgeColor = 'bg-rose-100 text-rose-800 border-rose-300';
+      let ringColor = '#e11d48';
+      let feedback = 'Jangan berkecil hati! Pelajari kembali materi ruang sampel, aturan penjumlahan, serta perbedaan kejadian saling bebas dan bersyarat, lalu coba ulangi latihan soal untuk meningkatkan pemahamanmu.';
+
+      if (val >= 90) {
+        kategori = 'Sangat Baik';
+        badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+        ringColor = '#10b981';
+        feedback = 'Luar biasa! Kamu telah menguasai konsep peluang, aturan penjumlahan & perkalian, serta kejadian saling bebas maupun bersyarat dengan sangat baik. Pertahankan prestasimu!';
+      } else if (val >= 80) {
+        kategori = 'Baik';
+        badgeColor = 'bg-sky-100 text-navy-800 border-sky-300';
+        ringColor = '#0284c7';
+        feedback = 'Bagus sekali! Pemahamanmu terhadap materi probabilitas sudah kuat. Periksa kembali beberapa langkah kecil pada soal yang masih keliru untuk mencapai hasil sempurna.';
+      } else if (val >= 70) {
+        kategori = 'Cukup';
+        badgeColor = 'bg-amber-100 text-amber-800 border-amber-300';
+        ringColor = '#f59e0b';
+        feedback = 'Cukup baik, namun masih ada beberapa konsep yang perlu diperdalam—terutama dalam membedakan kejadian saling lepas, tidak saling lepas, dan kejadian bersyarat. Gunakan simulasi interaktif untuk memperkuat intuisimu.';
+      }
+
+      const dashOffset = 283 - (283 * Math.min(100, val)) / 100;
+
+      return `
+        <div class="animate-page space-y-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-navy-800 text-xs font-bold">Laporan Capaian Siswa</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">Evaluasi Hasil Belajar Peluang</h2>
+              </div>
+              <button onclick="navigateTo('latihan')" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-navy-900 border border-sky-200 text-xs font-bold transition cursor-pointer">
+                ← Kembali ke Latihan Soal
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-6">
+              <!-- Gauge Visual Nilai Akhir -->
+              <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-sky-50/80 to-white p-6 rounded-3xl border border-sky-100">
+                <div class="relative w-44 h-44 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="9"/>
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="${ringColor}" stroke-width="9" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="${dashOffset}" style="transition: stroke-dashoffset 0.8s ease;"/>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="text-xs font-bold text-slate-400 uppercase">Nilai Akhir</span>
+                    <span class="text-4xl font-display font-extrabold text-navy-900">${val}</span>
+                    <span class="text-xs font-semibold text-slate-500">Persentase: ${val}%</span>
+                  </div>
+                </div>
+
+                <div class="mt-4 px-4 py-1.5 rounded-full border text-sm font-extrabold ${badgeColor}">
+                  Kategori: ${kategori}
+                </div>
+              </div>
+
+              <!-- Rincian Komponen Nilai & Rumus -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <span class="text-xs font-bold text-slate-500 block">Skor Pilihan Ganda (10 Soal)</span>
+                    <div class="flex items-baseline justify-between mt-1">
+                      <span class="text-2xl font-extrabold text-navy-900">${s.pgScore}</span>
+                      <span class="text-xs text-slate-600">Benar ${s.pgCorrect} dari 10 soal</span>
+                    </div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <span class="text-xs font-bold text-slate-500 block">Skor Essay / Uraian (7 Soal)</span>
+                    <div class="flex items-baseline justify-between mt-1">
+                      <span class="text-2xl font-extrabold text-navy-900">${s.essayScore}</span>
+                      <span class="text-xs text-slate-600">Terkirim ${s.essaySubmittedCount} dari 7 soal</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-navy-900 text-white text-xs sm:text-sm">
+                  <span class="text-sky-300 font-bold block mb-1">Formula Perhitungan Nilai Akhir:</span>
+                  $$\\text{Nilai Akhir} = \\frac{\\text{Nilai Pilihan Ganda} + \\text{Nilai Essay}}{2} = \\frac{${s.pgScore} + ${s.essayScore}}{2} = ${val}$$
+                </div>
+
+                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                  <h4 class="font-bold text-navy-900 text-sm mb-1">Umpan Balik Pembelajaran:</h4>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${feedback}</p>
+                </div>
+
+                <!-- Tabel Skala Kategori -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+                  <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>90–100</strong><br/>Sangat Baik</div>
+                  <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-navy-900"><strong>80–89</strong><br/>Baik</div>
+                  <div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900"><strong>70–79</strong><br/>Cukup</div>
+                  <div class="p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-900"><strong>&lt; 70</strong><br/>Perlu Belajar</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- MENU 9: REFLEKSI PEMBELAJARAN ---------------- */
+    function saveRefleksi(event) {
+      event.preventDefault();
+      const form = event.target;
+      const kesulitanChecks = Array.from(form.querySelectorAll('input[name="kesulitan"]:checked')).map(el => el.value);
+
+      appState.refleksi = {
+        pemahaman: form.pemahaman.value,
+        salingBebas: form.salingBebas.value,
+        bersyarat: form.bersyarat.value,
+        penjumlahan: form.penjumlahan.value,
+        perkalian: form.perkalian.value,
+        salingLepas: form.salingLepas.value,
+        kesulitanPilihan: kesulitanChecks,
+        kesulitanTeks: form.kesulitanTeks.value.trim(),
+        perasaan: form.perasaan.value,
+        rencana: form.rencana.value.trim(),
+        savedAt: new Date().toLocaleString('id-ID')
+      };
+
+      saveState();
+      renderCurrentPage();
+      showToast('Refleksi pembelajaran berhasil disimpan!', 'success');
+    }
+
+    function renderRefleksiPage() {
+      const r = appState.refleksi;
+      const skalaOptions = ['Sangat Paham', 'Paham', 'Cukup Paham', 'Kurang Paham'];
+      const kemampuanItems = [
+        { name: 'salingBebas', label: 'Kemampuan menentukan peluang kejadian saling bebas' },
+        { name: 'bersyarat', label: 'Kemampuan menentukan peluang kejadian bersyarat' },
+        { name: 'penjumlahan', label: 'Kemampuan menggunakan aturan penjumlahan peluang' },
+        { name: 'perkalian', label: 'Kemampuan menggunakan aturan perkalian peluang' },
+        { name: 'salingLepas', label: 'Kemampuan membedakan kejadian saling lepas dan tidak saling lepas' }
+      ];
+      const topikKesulitan = [
+        'Menentukan ruang sampel & titik sampel',
+        'Membedakan saling lepas & tidak saling lepas',
+        'Menghitung peluang bersyarat (tanpa pengembalian)',
+        'Menyelesaikan soal cerita aturan perkalian'
+      ];
+      const perasaanList = [
+        { val: 'Sangat Senang & Antusias', emoji: '🤩' },
+        { val: 'Senang & Tertarik', emoji: '😊' },
+        { val: 'Biasa Saja / Netral', emoji: '😐' },
+        { val: 'Tertantang / Butuh Bimbingan', emoji: '🤔' }
+      ];
+
+      return `
+        <div class="animate-page space-y-6">
+          <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+            <span class="px-3 py-1 rounded-full bg-sky-400/20 text-sky-300 text-xs font-bold">Evaluasi Diri Siswa</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Refleksi Pembelajaran Peluang</h2>
+            <p class="text-slate-200 text-sm mt-1">Jawab pertanyaan refleksi berikut dengan jujur untuk mengukur pemahamanmu setelah mengikuti pembelajaran.</p>
+          </div>
+
+          <form onsubmit="saveRefleksi(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-xs space-y-6">
+            <!-- 1. Tingkat Pemahaman Umum -->
+            <div class="space-y-2">
+              <label class="text-sm font-bold text-navy-900 block">1. Bagaimana tingkat pemahamanmu terhadap keseluruhan materi Peluang?</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${skalaOptions.map(opt => `
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 hover:bg-sky-50 cursor-pointer text-xs font-semibold">
+                    <input type="radio" name="pemahaman" value="${opt}" ${r.pemahaman === opt ? 'checked' : ''} required class="accent-navy-800"/>
+                    <span>${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 2-6. Kemampuan Spesifik -->
+            <div class="space-y-4">
+              <label class="text-sm font-bold text-navy-900 block">2. Penilaian Diri Kompetensi Materi:</label>
+              <div class="space-y-3">
+                ${kemampuanItems.map((item, idx) => `
+                  <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <p class="text-xs sm:text-sm font-semibold text-navy-900">${idx + 1}) ${item.label}</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      ${['Sangat Mampu', 'Mampu', 'Cukup Mampu', 'Perlu Latihan'].map(lvl => `
+                        <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs cursor-pointer">
+                          <input type="radio" name="${item.name}" value="${lvl}" ${r[item.name] === lvl ? 'checked' : ''} required class="accent-navy-800"/>
+                          <span>${lvl}</span>
+                        </label>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 7. Kesulitan yang Dialami -->
+            <div class="space-y-2.5">
+              <label class="text-sm font-bold text-navy-900 block">3. Bagian materi mana yang masih terasa sulit bagimu? (Boleh pilih lebih dari satu)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${topikKesulitan.map(tk => `
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl bg-sky-50/60 border border-sky-100 text-xs font-medium cursor-pointer">
+                    <input type="checkbox" name="kesulitan" value="${tk}" ${r.kesulitanPilihan && r.kesulitanPilihan.includes(tk) ? 'checked' : ''} class="w-4 h-4 accent-navy-800 rounded"/>
+                    <span>${tk}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <textarea name="kesulitanTeks" rows="2" placeholder="Tuliskan kesulitan spesifik lainnya jika ada..." class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm mt-2">${r.kesulitanTeks || ''}</textarea>
+            </div>
+
+            <!-- 8. Perasaan Selama Pembelajaran -->
+            <div class="space-y-2">
+              <label class="text-sm font-bold text-navy-900 block">4. Bagaimana perasaanmu selama belajar menggunakan Media Pembelajaran Interaktif ini?</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${perasaanList.map(p => `
+                  <label class="flex flex-col items-center text-center p-3.5 rounded-2xl border border-slate-200 hover:bg-sky-50 cursor-pointer">
+                    <span class="text-2xl mb-1">${p.emoji}</span>
+                    <input type="radio" name="perasaan" value="${p.val}" ${r.perasaan === p.val ? 'checked' : ''} required class="accent-navy-800 mb-1"/>
+                    <span class="text-xs font-semibold text-navy-900">${p.val}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 9. Rencana Meningkatkan Pemahaman -->
+            <div class="space-y-2">
+              <label class="text-sm font-bold text-navy-900 block">5. Apa rencanamu ke depan untuk meningkatkan pemahaman pada materi Peluang?</label>
+              <textarea name="rencana" rows="3" required placeholder="Contoh: Saya akan berlatih mengerjakan soal-soal aplikasi aturan perkalian dan mencoba simulasi pengambilan bola..." class="w-full p-3.5 rounded-xl border border-slate-300 focus:border-navy-800 outline-none text-xs sm:text-sm">${r.rencana || ''}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                Simpan Refleksi Pembelajaran
+              </button>
+              ${r.savedAt ? `<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">✓ Tersimpan pada ${r.savedAt}</span>` : ''}
+            </div>
+          </form>
+
+          ${r.savedAt ? `
+            <div class="bg-sky-50 border border-sky-200 rounded-3xl p-6 space-y-2 animate-page">
+              <h3 class="font-bold text-navy-900 text-base">Ringkasan Refleksi Tersimpan</h3>
+              <p class="text-xs sm:text-sm text-slate-700"><strong>Tingkat Pemahaman:</strong> ${r.pemahaman} • <strong>Perasaan:</strong> ${r.perasaan}</p>
+              <p class="text-xs sm:text-sm text-slate-700"><strong>Rencana Belajar:</strong> “${r.rencana}”</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5. INISIALISASI SAAT HALAMAN DIMUAT
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateProgressUI();
+      reRenderMath();
+    });
+  </script>
+</body>
+</html>
